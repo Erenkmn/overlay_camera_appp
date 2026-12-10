@@ -1,0 +1,3 @@
+00:00 +0: loading C:/Users/Ereng/StudioProjects/overlay_camera_appp/test/widget_test.dart
+00:00 +0: Açılış ekranı Pose! başlığını ve Resim Seç düğmesini gösterir
+00:00 +1: All tests passed!

@@ -1,0 +1,1023 @@
+Launching lib\main.dart on SM S721B in debug mode...
+Running Gradle task 'assembleDebug'...                           2.761ms
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          21,0s
+D/FlutterJNI(24455): Beginning load of flutter...
+D/FlutterJNI(24455): flutter (null) was loaded normally!
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(74)] Using the Impeller rendering backend (Vulkan).
+D/FlutterRenderer(24455): Width is zero. 0,0
+D/FlutterRenderer(24455): Width is zero. 0,0
+D/FlutterRenderer(24455): Width is zero. 0,0
+D/FlutterJNI(24455): Sending viewport metrics to the engine.
+D/FlutterJNI(24455): Sending viewport metrics to the engine.
+Syncing files to device SM S721B...                                110ms
+
+Flutter run key commands.
+r Hot reload. 
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on SM S721B is available at: http://127.0.0.1:59217/QLUK3wBsUpY=/
+The Flutter DevTools debugger and profiler on SM S721B is available at: http://127.0.0.1:59217/QLUK3wBsUpY=/devtools/?uri=ws://127.0.0.1:59217/QLUK3wBsUpY=/ws
+D/ProfileInstaller(24455): Installing profile for com.example.overlay_camera_appp
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[MainActivity]@fb1b39e
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+I/ImeFocusController(24455): onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/ImeFocusController(24455): onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+D/InputTransport(24455): Input channel destroyed: 'ClientS', fd=165
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[MainActivity]@fb1b39e
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+D/VRI[MainActivity]@fb1b39e(24455): mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb40000762e206cd0}
+D/InputMethodManagerUtils(24455): startInputInner - Id : 0
+I/InputMethodManager(24455): startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+D/InsetsController(24455): hide(ime())
+I/ImeTracker(24455): com.example.overlay_camera_appp:406e7421: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/InputTransport(24455): Input channel constructed: 'ClientS', fd=175
+I/Kumiho-Kumiho(24455): getPackageName: com.example.overlay_camera_appp
+D/Kumiho-Kumiho(24455): updateList: inserting 'com.whatsapp' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'com.facebook.orca' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'org.telegram.messenger' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'com.kakao.talk' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'jp.naver.line.android' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'com.discord' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'com.tencent.mm' in the Kumiho client list
+D/Kumiho-Kumiho(24455): updateList: inserting 'com.snapchat.android' in the Kumiho client list
+I/ImeFocusController(24455): onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/ImeFocusController(24455): onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+D/InputTransport(24455): Input channel destroyed: 'ClientS', fd=175
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+D/VRI[MainActivity]@fb1b39e(24455): mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb40000762e206cd0}
+D/InputMethodManagerUtils(24455): startInputInner - Id : 0
+I/InputMethodManager(24455): startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+V/XGL     (24455): ----------------------------------------------------------------------
+V/XGL     (24455): SUMD version compiled date     = 2026-01-09 09:57 - KST
+V/XGL     (24455): SUMD version revision number   = 1900168dcb
+V/XGL     (24455): SUMD version info              = Driver version: 24.0.534, git hash: 1900168dcb
+V/XGL     (24455): ----------------------------------------------------------------------
+V/XGL     (24455): Entering: Create
+D/InputTransport(24455): Input channel constructed: 'ClientS', fd=178
+V/XGL     (24455): Exiting: Create
+I/vulkan  (24455): CreateInfoWrapper::FilterExtension: already have 'VK_KHR_external_fence_fd'.
+I/ANGLE   (24455): Version (24.1.307 git hash: 86f99cfe6317), Renderer ((Samsung Xclipse 940) on Vulkan 1.3.279)
+W/libEGL  (24455): ANGLE Warn:DisplayVk.cpp:124 (LoadPipelineCacheDataFromDisk): Successfully loaded 0.00566769 MB of blobcache data from disk.
+D/WindowOnBackDispatcher(24455): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@473d6c3
+D/InsetsController(24455): hide(ime())
+I/ImeTracker(24455): com.example.overlay_camera_appp:7c64b1b3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/GSC     (24455): SID[0] : 655c2a36f85c8610, Kind: 1, time : 5.927 ms
+I/GSC     (24455): SID[1] : 0cacf84e23b042a8, Kind: 1, time : 6.042 ms
+I/VRI[MainActivity]@fb1b39e(24455): handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2340] display=[0,0][1080,2340] parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/lay_camera_appp(24455): Long monitor contention with owner main (24455) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1833) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 152ms
+W/MessageQueue(24455): Handler (android.os.Handler) {ebe5ed} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {ebe5ed} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/MessageQueue(24455): Handler (android.os.Handler) {7fd8d07} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {7fd8d07} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): close
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/MessageQueue(24455): Handler (android.os.Handler) {10f7df6} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {10f7df6} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+I/Camera  (24455): close
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/MessageQueue(24455): Handler (android.os.Handler) {32ada01} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {32ada01} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[MainActivity]@fb1b39e
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+I/Camera  (24455): close
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/MessageQueue(24455): Handler (android.os.Handler) {b183afb} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {b183afb} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): close
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): open | onClosed
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/VRI[MainActivity]@fb1b39e(24455): handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2340] display=[0,0][1080,2340] parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/Camera  (24455): close
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): open | onClosed
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/VRI[MainActivity]@fb1b39e(24455): handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2340] display=[0,0][1080,2340] parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+I/ImeFocusController(24455): onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/ImeFocusController(24455): onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[MainActivity]@fb1b39e
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+D/VRI[MainActivity]@fb1b39e(24455): mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb40000762e206cd0}
+D/InputMethodManagerUtils(24455): startInputInner - Id : 0
+I/InputMethodManager(24455): startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+D/InsetsController(24455): hide(ime())
+I/ImeTracker(24455): com.example.overlay_camera_appp:c92b5a63: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/InputTransport(24455): Input channel constructed: 'ClientS', fd=172
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+D/WindowOnBackDispatcher(24455): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@f330e77
+I/ImeFocusController(24455): onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/ImeFocusController(24455): onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+D/InputTransport(24455): Input channel destroyed: 'ClientS', fd=178
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[MainActivity]@fb1b39e
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=navigationBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+D/VRI[MainActivity]@fb1b39e(24455): mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb40000762e206cd0}
+D/InputMethodManagerUtils(24455): startInputInner - Id : 0
+I/InputMethodManager(24455): startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+D/InsetsController(24455): hide(ime())
+I/ImeTracker(24455): com.example.overlay_camera_appp:a9915925: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/InputTransport(24455): Input channel constructed: 'ClientS', fd=179
+I/Kumiho-Kumiho(24455): getPackageName: com.example.overlay_camera_appp
+I/Camera  (24455): close
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+D/WindowOnBackDispatcher(24455): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@473d6c3
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/VRI[MainActivity]@fb1b39e(24455): handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2340] display=[0,0][1080,2340] parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false displayChanged=false compatScaleChanged=false dragResizingChanged=false
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+I/Camera  (24455): refreshPreviewCaptureSession
+I/InsetsSourceConsumer(24455): applyRequestedVisibilityToControl: visible=true, type=statusBars, host=com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 0 facing CAMERA_FACING_BACK state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/flutter (24455): [IMPORTANT:flutter/shell/platform/android/platform_view_android.cc(365)] Flutter recommends migrating plugins that create and register surface textures to the new surface producer API. See https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+W/MessageQueue(24455): Handler (android.os.Handler) {ed53cbc} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {ed53cbc} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPENING for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_OPEN for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): startPreview
+W/libc    (24455): Access denied finding property "vendor.perf.ems.egg"
+I/Camera  (24455): CameraCaptureSession onConfigured
+I/Camera  (24455): Updating builder settings
+D/Camera  (24455): Updating builder with feature: ExposureLockFeature
+D/Camera  (24455): Updating builder with feature: ExposurePointFeature
+D/Camera  (24455): Updating builder with feature: ZoomLevelFeature
+D/Camera  (24455): Updating builder with feature: AutoFocusFeature
+D/Camera  (24455): Updating builder with feature: NoiseReductionFeature
+I/Camera  (24455): updateNoiseReduction | currentSetting: fast
+D/Camera  (24455): Updating builder with feature: FocusPointFeature
+D/Camera  (24455): Updating builder with feature: ResolutionFeature
+D/Camera  (24455): Updating builder with feature: SensorOrientationFeature
+D/Camera  (24455): Updating builder with feature: FlashFeature
+D/Camera  (24455): Updating builder with feature: ExposureOffsetFeature
+D/Camera  (24455): Updating builder with feature: FpsRangeFeature
+I/Camera  (24455): refreshPreviewCaptureSession
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_ACTIVE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_IDLE for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+I/CameraManagerGlobal(24455): Camera 1 facing CAMERA_FACING_FRONT state now CAMERA_STATE_CLOSED for client com.example.overlay_camera_appp API Level 2 User Id 0Device Id 0
+W/MessageQueue(24455): Handler (android.os.Handler) {699a39f} sending message to a Handler on a dead thread
+W/MessageQueue(24455): java.lang.IllegalStateException: Handler (android.os.Handler) {699a39f} sending message to a Handler on a dead thread
+W/MessageQueue(24455): 	at android.os.MessageQueue.logDeadThread(MessageQueue.java:1452)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessageLegacy(MessageQueue.java:1465)
+W/MessageQueue(24455): 	at android.os.MessageQueue.enqueueMessage(MessageQueue.java:1539)
+W/MessageQueue(24455): 	at android.os.Handler.enqueueMessage(Handler.java:829)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageAtTime(Handler.java:771)
+W/MessageQueue(24455): 	at android.os.Handler.sendMessageDelayed(Handler.java:741)
+W/MessageQueue(24455): 	at android.os.Handler.post(Handler.java:461)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$CameraHandlerExecutor.execute(CameraDeviceImpl.java:2888)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$ClientStateCallback.onClosed(CameraDeviceImpl.java:348)
+W/MessageQueue(24455): 	at android.hardware.camera2.impl.CameraDeviceImpl$7.run(CameraDeviceImpl.java:301)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+W/MessageQueue(24455): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+W/MessageQueue(24455): 	at java.lang.Thread.run(Thread.java:1571)
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, vri=VRI[MainActivity]@fb1b39e
+I/VRI[MainActivity]@fb1b39e(24455): call setFrameRateCategory for touch hint category=high hint, reason=touch, vri=VRI[MainActivity]@fb1b39e
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+I/Camera  (24455): refreshPreviewCaptureSession
+I/Camera  (24455): refreshPreviewCaptureSession: captureSession not yet initialized, skipping preview capture session refresh.
+D/WindowOnBackDispatcher(24455): onBackInvoked, callback=io.flutter.embedding.android.FlutterActivity$1@473d6c3
+D/WindowOnBackDispatcher(24455): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@f330e77
+I/Camera  (24455): dispose
+I/Camera  (24455): close
+D/Activity(24455): onBackInvoked, activity=com.example.overlay_camera_appp.MainActivity@bdc3b7b, caller=android.app.Activity.$r8$lambda$fMMzRqFB89XgwJjEXdqIB9hd6X4:0 android.app.Activity$$ExternalSyntheticLambda0.onBackInvoked:0 android.window.WindowOnBackInvokedDispatcher.onBackInvoked:495 
+D/WindowOnBackDispatcher(24455): onBackInvoked, callback=android.app.Activity$$ExternalSyntheticLambda0@f330e77
+I/ImeFocusController(24455): onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+I/ImeFocusController(24455): onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true
+D/InputTransport(24455): Input channel destroyed: 'ClientS', fd=179
+I/VRI[MainActivity]@fb1b39e(24455): handleAppVisibility mAppVisible = true visible = false
+D/VRI[MainActivity]@fb1b39e(24455): visibilityChanged oldVisibility=true newVisibility=false
+I/SV[146743033 MainActivity](24455): onWindowVisibilityChanged(8) false io.flutter.embedding.android.FlutterSurfaceView{8bf1ef9 V.E...... ........ 0,0-1080,2340} of VRI[MainActivity]@fb1b39e
+I/SurfaceView(24455): 146743033 Changes: creating=false format=false size=false visible=true alpha=false hint=false left=false top=false z=false attached=true lifecycleStrategy=false
+I/SurfaceView(24455): 146743033 Cur surface: Surface(name=null mNativeObject=-5476376639302488784)/@0x306fd98
+I/SurfaceView(24455): 146743033 surfaceDestroyed
+I/SV[146743033 MainActivity](24455): surfaceDestroyed callback.size 1 #2 io.flutter.embedding.android.FlutterSurfaceView{8bf1ef9 V.E...... ........ 0,0-1080,2340}
+I/SV[146743033 MainActivity](24455): updateSurface: mVisible = false mSurface.isValid() = true
+I/SV[146743033 MainActivity](24455): releaseSurfaces: viewRoot = VRI[MainActivity]@fb1b39e
+V/SurfaceView(24455): Layout: x=0 y=0 w=1080 h=2340, frame=Rect(0, 0 - 1080, 2340)
+D/SurfaceView(24455): 77931030 windowPositionLost, frameNr = 0
+D/HWUI    (24455): CacheManager::trimMemory(20)
+I/VRI[MainActivity]@fb1b39e(24455): Relayout returned: old=(0,0,1080,2340) new=(0,0,1080,2340) relayoutAsync=false req=(1080,2340)8 dur=4 res=0x2 s={false 0x0} ch=true seqId=0
+I/SV[146743033 MainActivity](24455): windowStopped(true) false io.flutter.embedding.android.FlutterSurfaceView{8bf1ef9 V.E...... ........ 0,0-1080,2340} of VRI[MainActivity]@fb1b39e
+D/SV[146743033 MainActivity](24455): updateSurface: surface is not valid
+I/SV[146743033 MainActivity](24455): releaseSurfaces: viewRoot = VRI[MainActivity]@fb1b39e
+D/VRI[MainActivity]@fb1b39e(24455): applyTransactionOnDraw applyImmediately
+D/SV[146743033 MainActivity](24455): updateSurface: surface is not valid
+I/SV[146743033 MainActivity](24455): releaseSurfaces: viewRoot = VRI[MainActivity]@fb1b39e
+D/VRI[MainActivity]@fb1b39e(24455): applyTransactionOnDraw applyImmediately
+D/VRI[MainActivity]@fb1b39e(24455): Not drawing due to not visible. Reason=!mAppVisible && !mForceDecorViewVisibility
+D/VRI[MainActivity]@fb1b39e(24455): Pending transaction will not be applied in sync with a draw due to view not visible
+I/VRI[MainActivity]@fb1b39e(24455): mWNT: t=0xb4000076be216e70 mBlastBufferQueue=0xnull fn= 0 HdrRenderState mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl.handleSyncRequestWhenNoAsyncDraw:6812 android.view.ViewRootImpl.performTraversals:5568 android.view.ViewRootImpl.doTraversal:3959 
+D/HWUI    (24455): CacheManager::trimMemory(40)
+I/VRI[MainActivity]@fb1b39e(24455): stopped(true) old = false
+D/VRI[MainActivity]@fb1b39e(24455): WindowStopped on com.example.overlay_camera_appp/com.example.overlay_camera_appp.MainActivity set to true
+D/SV[146743033 MainActivity](24455): updateSurface: surface is not valid
+I/SV[146743033 MainActivity](24455): releaseSurfaces: viewRoot = VRI[MainActivity]@fb1b39e
+D/VRI[MainActivity]@fb1b39e(24455): applyTransactionOnDraw applyImmediately
+D/WindowOnBackDispatcher(24455): setTopOnBackInvokedCallback (unwrapped): null
+I/SurfaceView(24455): 146743033 Detaching SV
+D/SV[146743033 MainActivity](24455): updateSurface: surface is not valid
+I/SV[146743033 MainActivity](24455): releaseSurfaces: viewRoot = VRI[MainActivity]@fb1b39e
+D/VRI[MainActivity]@fb1b39e(24455): applyTransactionOnDraw applyImmediately
+I/SV[146743033 MainActivity](24455): onDetachedFromWindow: tryReleaseSurfaces()
+I/SV[146743033 MainActivity](24455): releaseSurfaces: viewRoot = VRI[MainActivity]@fb1b39e
+D/VRI[MainActivity]@fb1b39e(24455): applyTransactionOnDraw applyImmediately
+D/ViewRootImpl(24455): Skipping stats log for color mode
+I/VRI[MainActivity]@fb1b39e(24455): dispatchDetachedFromWindow
+D/InputTransport(24455): Input channel destroyed: '389635b', fd=137
+D/BBA2    (24455): setIsFg isFg = false; delayValue 3999ms
+E/ActivityThread(24455): Activity com.example.overlay_camera_appp.MainActivity has leaked IntentReceiver io.flutter.plugins.camera.features.sensororientation.DeviceOrientationManager$1@7b68441 that was originally registered here. Are you missing a call to unregisterReceiver()?
+E/ActivityThread(24455): android.app.IntentReceiverLeaked: Activity com.example.overlay_camera_appp.MainActivity has leaked IntentReceiver io.flutter.plugins.camera.features.sensororientation.DeviceOrientationManager$1@7b68441 that was originally registered here. Are you missing a call to unregisterReceiver()?
+E/ActivityThread(24455): 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:2145)
+E/ActivityThread(24455): 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1833)
+E/ActivityThread(24455): 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:2038)
+E/ActivityThread(24455): 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1990)
+E/ActivityThread(24455): 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1978)
+E/ActivityThread(24455): 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:821)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.sensororientation.DeviceOrientationManager.start(DeviceOrientationManager.java:82)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.sensororientation.SensorOrientationFeature.<init>(SensorOrientationFeature.java:44)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.CameraFeatureFactoryImpl.createSensorOrientationFeature(CameraFeatureFactoryImpl.java:86)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.CameraFeatures.init(CameraFeatures.java:64)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.Camera.<init>(Camera.java:238)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.instantiateCamera(CameraApiImpl.java:84)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.lambda$create$0(CameraApiImpl.java:147)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.$r8$lambda$1K5l1KYq6o738M6TL5O6qHyfYd8(CameraApiImpl.java:0)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl$$ExternalSyntheticLambda0.onResult(D8$$SyntheticClass:0)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraPermissions.requestPermissions(CameraPermissions.java:69)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.create(CameraApiImpl.java:140)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.Messages$CameraApi.lambda$setUp$1(Messages.java:1385)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.Messages$CameraApi$$ExternalSyntheticLambda11.onMessage(D8$$SyntheticClass:0)
+E/ActivityThread(24455): 	at io.flutter.plugin.common.BasicMessageChannel$IncomingMessageHandler.onMessage(BasicMessageChannel.java:261)
+E/ActivityThread(24455): 	at io.flutter.embedding.engine.dart.DartMessenger.invokeHandler(DartMessenger.java:286)
+E/ActivityThread(24455): 	at io.flutter.embedding.engine.dart.DartMessenger.lambda$dispatchMessageToQueue$0$io-flutter-embedding-engine-dart-DartMessenger(DartMessenger.java:313)
+E/ActivityThread(24455): 	at io.flutter.embedding.engine.dart.DartMessenger$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+E/ActivityThread(24455): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/ActivityThread(24455): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/ActivityThread(24455): 	at android.os.Looper.dispatchMessage(Looper.java:358)
+E/ActivityThread(24455): 	at android.os.Looper.loopOnce(Looper.java:288)
+E/ActivityThread(24455): 	at android.os.Looper.loop(Looper.java:392)
+E/ActivityThread(24455): 	at android.app.ActivityThread.main(ActivityThread.java:10346)
+E/ActivityThread(24455): 	at java.lang.reflect.Method.invoke(Native Method)
+E/ActivityThread(24455): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:638)
+E/ActivityThread(24455): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:972)
+E/ActivityThread(24455): Activity com.example.overlay_camera_appp.MainActivity has leaked IntentReceiver io.flutter.plugins.camera.features.sensororientation.DeviceOrientationManager$1@858b178 that was originally registered here. Are you missing a call to unregisterReceiver()?
+E/ActivityThread(24455): android.app.IntentReceiverLeaked: Activity com.example.overlay_camera_appp.MainActivity has leaked IntentReceiver io.flutter.plugins.camera.features.sensororientation.DeviceOrientationManager$1@858b178 that was originally registered here. Are you missing a call to unregisterReceiver()?
+E/ActivityThread(24455): 	at android.app.LoadedApk$ReceiverDispatcher.<init>(LoadedApk.java:2145)
+E/ActivityThread(24455): 	at android.app.LoadedApk.getReceiverDispatcher(LoadedApk.java:1833)
+E/ActivityThread(24455): 	at android.app.ContextImpl.registerReceiverInternal(ContextImpl.java:2038)
+E/ActivityThread(24455): 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1990)
+E/ActivityThread(24455): 	at android.app.ContextImpl.registerReceiver(ContextImpl.java:1978)
+E/ActivityThread(24455): 	at android.content.ContextWrapper.registerReceiver(ContextWrapper.java:821)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.sensororientation.DeviceOrientationManager.start(DeviceOrientationManager.java:82)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.sensororientation.SensorOrientationFeature.<init>(SensorOrientationFeature.java:44)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.CameraFeatureFactoryImpl.createSensorOrientationFeature(CameraFeatureFactoryImpl.java:86)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.features.CameraFeatures.init(CameraFeatures.java:64)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.Camera.<init>(Camera.java:238)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.instantiateCamera(CameraApiImpl.java:84)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.lambda$create$0(CameraApiImpl.java:147)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.$r8$lambda$1K5l1KYq6o738M6TL5O6qHyfYd8(CameraApiImpl.java:0)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl$$ExternalSyntheticLambda0.onResult(D8$$SyntheticClass:0)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraPermissions.requestPermissions(CameraPermissions.java:69)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.CameraApiImpl.create(CameraApiImpl.java:140)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.Messages$CameraApi.lambda$setUp$1(Messages.java:1385)
+E/ActivityThread(24455): 	at io.flutter.plugins.camera.Messages$CameraApi$$ExternalSyntheticLambda11.onMessage(D8$$SyntheticClass:0)
+E/ActivityThread(24455): 	at io.flutter.plugin.common.BasicMessageChannel$IncomingMessageHandler.onMessage(BasicMessageChannel.java:261)
+E/ActivityThread(24455): 	at io.flutter.embedding.engine.dart.DartMessenger.invokeHandler(DartMessenger.java:286)
+E/ActivityThread(24455): 	at io.flutter.embedding.engine.dart.DartMessenger.lambda$dispatchMessageToQueue$0$io-flutter-embedding-engine-dart-DartMessenger(DartMessenger.java:313)
+E/ActivityThread(24455): 	at io.flutter.embedding.engine.dart.DartMessenger$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+E/ActivityThread(24455): 	at android.os.Handler.handleCallback(Handler.java:1070)
+E/ActivityThread(24455): 	at android.os.Handler.dispatchMessage(Handler.java:125)
+E/ActivityThread(24455): 	at android.os.Looper.dispatchMessage(Looper.java:358)
+E/ActivityThread(24455): 	at android.os.Looper.loopOnce(Looper.java:288)
+E/ActivityThread(24455): 	at android.os.Looper.loop(Looper.java:392)
+E/ActivityThread(24455): 	at android.app.ActivityThread.main(ActivityThread.java:10346)
+E/ActivityThread(24455): 	at java.lang.reflect.Method.invoke(Native Method)
+E/ActivityThread(24455): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:638)
+E/ActivityThread(24455): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:972)
+Lost connection to device.
