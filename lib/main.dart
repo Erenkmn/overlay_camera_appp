@@ -1,10 +1,16 @@
 import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:photo_manager/photo_manager.dart';
+import 'package:share_plus/share_plus.dart';
 
 List<CameraDescription> cameras = [];
 
@@ -14,9 +20,32 @@ Future<void> main() async {
   runApp(const PoseApp());
 }
 
+// ---------------------------------------------------------------------------
+// Dil: telefon Türkçe ise Türkçe, değilse İngilizce
+// ---------------------------------------------------------------------------
+
+bool get _turkceMi => ui.PlatformDispatcher.instance.locale.languageCode == 'tr';
+
+String metin(String trMetin, String enMetin) => _turkceMi ? trMetin : enMetin;
+
+// ---------------------------------------------------------------------------
+// Renkler
+// ---------------------------------------------------------------------------
+
 const Color _arkaPlan = Color(0xFF0B0B0F);
 const Color _panel = Color(0xFF16161D);
-const Color _vurgu = Color(0xFFFFD166);
+const Color _vurgu = Color(0xFF00E5FF); // neon cyan (aktif ikonlar, slider)
+
+const Color _neonMor = Color(0xFF7B2FFF);
+const Color _neonPembe = Color(0xFFFF2E9A);
+const Color _neonTuruncu = Color(0xFFFFB347);
+const Color _neonCyan = Color(0xFF00E5FF);
+
+const LinearGradient _gradientMarka = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [_neonMor, _neonPembe, _neonTuruncu],
+);
 
 class PoseApp extends StatelessWidget {
   const PoseApp({super.key});
@@ -40,26 +69,191 @@ class PoseApp extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Açılış ekranı
+// Süresiz neon dikdörtgen tüneli
+// Başta hızlı, zamanla yavaşlar ama asla tamamen durmaz.
 // ---------------------------------------------------------------------------
 
-class HomePage extends StatelessWidget {
+class NeonTunel extends StatefulWidget {
+  const NeonTunel({super.key});
+
+  @override
+  State<NeonTunel> createState() => _NeonTunelState();
+}
+
+class _NeonTunelState extends State<NeonTunel>
+    with SingleTickerProviderStateMixin {
+  late final Ticker _ticker;
+  final ValueNotifier<double> _sure = ValueNotifier<double>(0);
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = createTicker((elapsed) {
+      _sure.value = elapsed.inMicroseconds / 1000000.0;
+    });
+    _ticker.start();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _sure.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<double>(
+      valueListenable: _sure,
+      builder: (context, t, _) {
+        return CustomPaint(
+          painter: _TunelPainter(t),
+          size: Size.infinite,
+        );
+      },
+    );
+  }
+}
+
+class _TunelPainter extends CustomPainter {
+  final double sure; // saniye
+
+  const _TunelPainter(this.sure);
+
+  static const List<Color> _renkler = [
+    Color(0xFFB266FF), // neon mor
+    Color(0xFF00E5FF), // neon cyan
+    Color(0xFFFF2E9A), // neon pembe
+    Color(0xFFFFB347), // neon turuncu
+    Color(0xFF3D5AFE), // neon mavi
+    Color(0xFF7CFF6B), // neon yeşil
+  ];
+
+  // Toplam ilerleme (döngü sayısı): başta hızlı, sonra yavaş bir akış.
+  // Hız, v0'dan vInf'e üstel olarak düşer; vInf > 0 olduğu için asla durmaz.
+  double _ilerleme(double t) {
+    const v0 = 1.4; // başlangıç hızı (döngü/sn)
+    const vInf = 0.07; // sonsuz zamandaki yavaş hız
+    const tau = 0.9; // yavaşlama süresi sabiti
+    return vInf * t + (v0 - vInf) * tau * (1 - math.exp(-t / tau));
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const adet = 12;
+    final ilerleme = _ilerleme(sure);
+    final merkez = size.center(Offset.zero);
+
+    for (int i = 0; i < adet; i++) {
+      // 0 = uzak ve küçük, 1 = yakın ve ekranı aşan büyüklük
+      final d = (i / adet + ilerleme) % 1.0;
+      final olcek = 0.06 + math.pow(d, 2.0).toDouble() * 1.5;
+
+      final rect = Rect.fromCenter(
+        center: merkez,
+        width: size.width * olcek,
+        height: size.height * olcek,
+      );
+
+      // Başta ve sonda solarak kaybolur
+      final opak = (d < 0.25 ? d / 0.25 : (1 - d) / 0.75)
+          .clamp(0.0, 1.0)
+          .toDouble();
+
+      final renk = _renkler[i % _renkler.length];
+      final kalinlik = 1.0 + 4.0 * d;
+
+      // Neon parıltı
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = kalinlik * 3
+          ..color = renk.withValues(alpha: 0.35 * opak)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+      );
+
+      // Keskin çizgi
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = kalinlik
+          ..color = renk.withValues(alpha: opak),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _TunelPainter oldDelegate) =>
+      oldDelegate.sure != sure;
+}
+
+// ---------------------------------------------------------------------------
+// Ana ekran: tünel arka planda, Pose! büyüyerek sabitlenir, butonlar sonra gelir
+// ---------------------------------------------------------------------------
+
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _yaziCtrl;
+  late final Animation<double> _yaziOlcek;
+  late final Animation<double> _yaziOpak;
+  bool _butonlarGorunur = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _yaziCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    );
+    _yaziOlcek = Tween<double>(begin: 0.2, end: 1.0).animate(
+      CurvedAnimation(parent: _yaziCtrl, curve: Curves.easeOutBack),
+    );
+    _yaziOpak = CurvedAnimation(parent: _yaziCtrl, curve: Curves.easeOut);
+
+    // Tünel yavaşlayınca yazı büyüyüp sabitlensin
+    Future.delayed(const Duration(milliseconds: 2800), () {
+      if (mounted) _yaziCtrl.forward();
+    });
+    // Yazı oturunca butonlar gelsin
+    Future.delayed(const Duration(milliseconds: 4200), () {
+      if (mounted) setState(() => _butonlarGorunur = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _yaziCtrl.dispose();
+    super.dispose();
+  }
 
   Future<void> _resimSec(BuildContext context) async {
     final XFile? secilen =
         await ImagePicker().pickImage(source: ImageSource.gallery);
     if (secilen == null || !context.mounted) return;
 
-    // Kamera iznini resim seçildikten sonra iste
     final durum = await Permission.camera.request();
     if (!context.mounted) return;
     if (!durum.isGranted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Kamerayı kullanmak için izin gerekli.'),
+          content: Text(metin(
+            'Kamerayı kullanmak için izin gerekli.',
+            'Camera permission is required.',
+          )),
           action: durum.isPermanentlyDenied
-              ? SnackBarAction(label: 'Ayarlar', onPressed: openAppSettings)
+              ? SnackBarAction(
+                  label: metin('Ayarlar', 'Settings'),
+                  onPressed: openAppSettings,
+                )
               : null,
         ),
       );
@@ -77,78 +271,139 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF17171F), _arkaPlan],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Column(
-              children: [
-                const Spacer(),
-                Container(
-                  width: 104,
-                  height: 104,
-                  decoration: BoxDecoration(
-                    color: _vurgu,
-                    borderRadius: BorderRadius.circular(32),
-                  ),
-                  child: const Icon(
-                    Icons.photo_camera_front_rounded,
-                    size: 56,
-                    color: _arkaPlan,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Süresiz neon tünel (arka plan)
+          const NeonTunel(),
+
+          // Alt kısmı okunur yapan karartma
+          const Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.center,
+                    colors: [Color(0xE6000000), Colors.transparent],
                   ),
                 ),
-                const SizedBox(height: 28),
-                const Text(
-                  'Pose!',
-                  style: TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -1.5,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  'Referans fotoğrafını seç,\naynı pozu yakala.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    height: 1.4,
-                    color: Colors.white60,
-                  ),
-                ),
-                const Spacer(),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () => _resimSec(context),
-                    icon: const Icon(Icons.image_outlined),
-                    label: const Text('Resim Seç'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: _vurgu,
-                      foregroundColor: _arkaPlan,
-                      padding: const EdgeInsets.symmetric(vertical: 18),
-                      textStyle: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 40),
-              ],
+              ),
             ),
           ),
-        ),
+
+          // Ortadaki "Pose!" yazısı: büyüyerek sabitlenir
+          Center(
+            child: FadeTransition(
+              opacity: _yaziOpak,
+              child: ScaleTransition(
+                scale: _yaziOlcek,
+                child: const Text(
+                  'Pose!',
+                  style: TextStyle(
+                    fontSize: 88,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -2,
+                    color: Colors.white,
+                    shadows: [
+                      Shadow(blurRadius: 24, color: _neonCyan),
+                      Shadow(blurRadius: 48, color: _neonPembe),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Alt kısım: açıklama + butonlar
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SafeArea(
+              child: AnimatedOpacity(
+                opacity: _butonlarGorunur ? 1 : 0,
+                duration: const Duration(milliseconds: 700),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        metin(
+                          'Referans fotoğrafını seç,\naynı pozu yakala.',
+                          'Pick a reference photo,\ncapture the same pose.',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          height: 1.4,
+                          color: Colors.white70,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          gradient: _gradientMarka,
+                          borderRadius: BorderRadius.circular(18),
+                          boxShadow: [
+                            BoxShadow(
+                              color: _neonMor.withValues(alpha: 0.4),
+                              blurRadius: 24,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(18),
+                            onTap: () => _resimSec(context),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 18),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.image_outlined,
+                                      color: Colors.white),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    metin('Resim Seç', 'Pick Image'),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextButton.icon(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const GalleryPage(),
+                          ),
+                        ),
+                        icon: const Icon(Icons.photo_library_outlined,
+                            color: Colors.white60),
+                        label: Text(
+                          metin('Galeri', 'Gallery'),
+                          style: const TextStyle(color: Colors.white60),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -174,7 +429,10 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   CameraController? _controller;
   CameraDescription? _kamera;
 
-  double _seffaflik = 0.5; // referans resmin opaklığı
+  late File _referans = widget.referansResim;
+  File? _sonCekim;
+
+  double _seffaflik = 0.5;
   double _zoom = 1.0;
   double _maksZoom = 1.0;
   double? _baslangicZoom;
@@ -182,11 +440,17 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   FlashMode _flas = FlashMode.off;
   bool _kaydediliyor = false;
   bool _flasYanibi = false;
+  bool _kameraGecisiVar = false;
   String? _hata;
 
   bool _overlayAynalandi = false;
   Offset _overlayOffset = Offset.zero;
   _OranModu _oranModu = _OranModu.tam;
+
+  int _zamanlayici = 0; // 0 = kapalı, yoksa saniye
+  int? _geriSayim;
+  bool _geriSayimIptal = false;
+  bool _kilavuz = false;
 
   static const List<FlashMode> _flasSirasi = [
     FlashMode.off,
@@ -219,70 +483,84 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     return null;
   }
 
+  // Önce eski kamera kapanır, kısa bekleme, sonra yeni kamera açılır.
   Future<void> _kameraBaslat(CameraDescription? kamera) async {
     if (kamera == null) {
-      setState(() {
-        _hata = 'Bu cihazda kullanılabilir kamera bulunamadı.';
-      });
+      if (mounted) {
+        setState(() => _hata = metin(
+              'Bu cihazda kullanılabilir kamera bulunamadı.',
+              'No usable camera found on this device.',
+            ));
+      }
       return;
     }
+    if (_kameraGecisiVar) return;
+    _kameraGecisiVar = true;
 
     final eski = _controller;
-    setState(() {
-      _controller = null;
-      _hata = null;
-    });
-
-    final yeni = CameraController(
-      kamera,
-      kamera.lensDirection == CameraLensDirection.front
-          ? ResolutionPreset.medium
-          : ResolutionPreset.high,
-      enableAudio: false,
-    );
+    if (mounted) {
+      setState(() {
+        _controller = null;
+        _hata = null;
+        _kamera = kamera;
+      });
+    }
 
     try {
-      await yeni.initialize();
-
-      // Zoom sınırlarını al (desteklenmiyorsa 1.0'da kal)
-      try {
-        _maksZoom = await yeni.getMaxZoomLevel();
-      } catch (_) {
-        _maksZoom = 1.0;
-      }
-      if (_maksZoom.isNaN || _maksZoom < 1.0) _maksZoom = 1.0;
-      _zoom = 1.0;
-
-      // Seçili flaş modunu yeni kameraya uygula
-      try {
-        await yeni.setFlashMode(_flas);
-      } catch (_) {
-        // Kamera flaş desteklemiyorsa sessizce geç
-      }
-
       await eski?.dispose();
+    } catch (_) {}
+    await Future.delayed(const Duration(milliseconds: 400));
 
-      if (!mounted) {
-        await yeni.dispose();
+    final presetler = kamera.lensDirection == CameraLensDirection.front
+        ? [ResolutionPreset.medium, ResolutionPreset.low]
+        : [ResolutionPreset.high, ResolutionPreset.medium];
+
+    for (final preset in presetler) {
+      final yeni = CameraController(kamera, preset, enableAudio: false);
+      try {
+        await yeni.initialize();
+
+        try {
+          _maksZoom = await yeni.getMaxZoomLevel();
+        } catch (_) {
+          _maksZoom = 1.0;
+        }
+        if (_maksZoom.isNaN || _maksZoom < 1.0) _maksZoom = 1.0;
+        _zoom = 1.0;
+
+        try {
+          await yeni.setFlashMode(_flas);
+        } catch (_) {}
+
+        if (!mounted) {
+          await yeni.dispose();
+          _kameraGecisiVar = false;
+          return;
+        }
+        setState(() => _controller = yeni);
+        _kameraGecisiVar = false;
         return;
+      } catch (e, s) {
+        debugPrint('KAMERA HATA ($preset): $e\n$s');
+        try {
+          await yeni.dispose();
+        } catch (_) {}
+        await Future.delayed(const Duration(milliseconds: 300));
       }
-      setState(() {
-        _kamera = kamera;
-        _controller = yeni;
-      });
-    } catch (e, s) {
-      await yeni.dispose();
-      debugPrint('KAMERA HATA: $e\n$s');
-      if (mounted) {
-        setState(() => _hata = 'Kamera başlatılamadı: $e');
-      }
+    }
+
+    _kameraGecisiVar = false;
+    if (mounted) {
+      setState(() => _hata = metin(
+            'Kamera açılamadı. Tekrar dene.',
+            'Could not open camera. Try again.',
+          ));
     }
   }
 
   Future<void> _kameraDegistir() async {
     final yeni = _digerKamera();
-    if (yeni == null) return;
-    // Ön kameraya geçerken flaş desteği çoğunlukla yoktur; kapalıya al
+    if (yeni == null || _kameraGecisiVar) return;
     if (yeni.lensDirection == CameraLensDirection.front) {
       _flas = FlashMode.off;
     }
@@ -304,10 +582,16 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
 
   Future<void> _flasDegistir() async {
     final c = _controller;
-    if (c == null || !c.value.isInitialized) return;
+    if (c == null || !c.value.isInitialized) {
+      _bilgi(metin('Kamera hazır değil.', 'Camera is not ready.'));
+      return;
+    }
 
     if (_kamera?.lensDirection == CameraLensDirection.front) {
-      _bilgi('Ön kamerada flaş kullanılamaz.');
+      _bilgi(metin(
+        'Ön kamerada flaş kullanılamaz.',
+        'Flash is not available on the front camera.',
+      ));
       return;
     }
 
@@ -317,7 +601,10 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
       await c.setFlashMode(sonraki);
       setState(() => _flas = sonraki);
     } catch (_) {
-      _bilgi('Bu kamerada flaş desteklenmiyor.');
+      _bilgi(metin(
+        'Bu kamerada flaş desteklenmiyor.',
+        'Flash is not supported on this camera.',
+      ));
     }
   }
 
@@ -328,9 +615,7 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     setState(() => _zoom = z);
     try {
       await c.setZoomLevel(z);
-    } catch (_) {
-      // Zoom desteklenmiyorsa sessizce geç
-    }
+    } catch (_) {}
   }
 
   void _olcekBasla(ScaleStartDetails detay) {
@@ -341,9 +626,31 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     if (detay.pointerCount >= 2 && _maksZoom > 1.01) {
       _zoomAyarla((_baslangicZoom ?? 1.0) * detay.scale);
     } else if (detay.pointerCount == 1) {
-      // Tek parmak: referans resmi sürükle (konumlandır)
       setState(() => _overlayOffset += detay.focalPointDelta);
     }
+  }
+
+  // Deklanşör: zamanlayıcı varsa geri sayım, geri sayım sürerken basılırsa iptal
+  Future<void> _deklansorBasildi() async {
+    if (_geriSayim != null) {
+      _geriSayimIptal = true;
+      setState(() => _geriSayim = null);
+      return;
+    }
+    if (_zamanlayici == 0) {
+      await _fotografCek();
+      return;
+    }
+
+    _geriSayimIptal = false;
+    for (int i = _zamanlayici; i > 0; i--) {
+      if (!mounted || _geriSayimIptal) return;
+      setState(() => _geriSayim = i);
+      await Future.delayed(const Duration(seconds: 1));
+    }
+    if (!mounted || _geriSayimIptal) return;
+    setState(() => _geriSayim = null);
+    await _fotografCek();
   }
 
   Future<void> _fotografCek() async {
@@ -353,14 +660,8 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     setState(() => _kaydediliyor = true);
     try {
       final XFile foto = await c.takePicture();
+      _sonCekim = File(foto.path);
 
-      // Çekimden sonra preview donmasın diye tazele
-      try {
-        await c.pausePreview();
-        await c.resumePreview();
-      } catch (_) {}
-
-      // Kısa beyaz flaş animasyonu
       if (mounted) setState(() => _flasYanibi = true);
       await Future.delayed(const Duration(milliseconds: 120));
       if (mounted) setState(() => _flasYanibi = false);
@@ -368,13 +669,20 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
       try {
         await Gal.putImage(foto.path, album: 'Pose!');
       } on GalException {
-        // Albüm oluşturulamazsa varsayılan konuma kaydet
         await Gal.putImage(foto.path);
       }
 
-      _bilgi('Fotoğraf galeriye kaydedildi ✓');
+      _bilgi(metin(
+        'Fotoğraf galeriye kaydedildi ✓',
+        'Photo saved to gallery ✓',
+      ));
+
+      await _kameraBaslat(_kamera);
     } catch (e) {
-      _bilgi('Fotoğraf kaydedilemedi: $e');
+      _bilgi(metin(
+        'Fotoğraf kaydedilemedi: $e',
+        'Could not save photo: $e',
+      ));
     } finally {
       if (mounted) setState(() => _kaydediliyor = false);
     }
@@ -411,16 +719,170 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     }
   }
 
+  void _galeriyeGit() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const GalleryPage()),
+    );
+  }
+
+  // Referans işlemleri
+  void _referansiOrtala() {
+    setState(() => _overlayOffset = Offset.zero);
+  }
+
+  Future<void> _referansiDegistir() async {
+    final secilen = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (secilen == null || !mounted) return;
+    setState(() {
+      _referans = File(secilen.path);
+      _overlayOffset = Offset.zero;
+    });
+  }
+
+  void _sonCekimiReferansYap() {
+    final f = _sonCekim;
+    if (f == null) {
+      _bilgi(metin(
+        'Bu oturumda henüz çekim yok.',
+        'No photo taken in this session yet.',
+      ));
+      return;
+    }
+    setState(() {
+      _referans = f;
+      _overlayOffset = Offset.zero;
+    });
+  }
+
+  // Üç nokta menüsü: alt sayfa
+  void _menuAc() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: _panel,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetCtx) {
+        return StatefulBuilder(
+          builder: (ctx, setSheet) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.white24,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      metin('Zamanlayıcı', 'Timer'),
+                      style: const TextStyle(
+                        color: Colors.white60,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [0, 3, 5, 10].map((s) {
+                        return ChoiceChip(
+                          label: Text(
+                            s == 0
+                                ? metin('Kapalı', 'Off')
+                                : metin('$s sn', '$s s'),
+                          ),
+                          selected: _zamanlayici == s,
+                          selectedColor: _vurgu,
+                          labelStyle: TextStyle(
+                            color: _zamanlayici == s
+                                ? _arkaPlan
+                                : Colors.white,
+                          ),
+                          onSelected: (_) {
+                            setState(() => _zamanlayici = s);
+                            setSheet(() {});
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const Divider(color: Colors.white12, height: 28),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(metin('Kılavuz çizgileri', 'Grid lines')),
+                      value: _kilavuz,
+                      onChanged: (v) {
+                        setState(() => _kilavuz = v);
+                        setSheet(() {});
+                      },
+                    ),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.center_focus_strong_rounded),
+                      title: Text(
+                        metin('Referansı ortala', 'Center reference'),
+                      ),
+                      onTap: () {
+                        Navigator.pop(sheetCtx);
+                        _referansiOrtala();
+                      },
+                    ),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.image_search_rounded),
+                      title: Text(
+                        metin('Referansı değiştir', 'Change reference'),
+                      ),
+                      onTap: () {
+                        Navigator.pop(sheetCtx);
+                        _referansiDegistir();
+                      },
+                    ),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.history_rounded),
+                      title: Text(
+                        metin(
+                          'Son çekimi referans yap',
+                          'Use last photo as reference',
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.pop(sheetCtx);
+                        _sonCekimiReferansYap();
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final c = _controller;
-    if (c == null || !c.value.isInitialized) return;
-
-    if (state == AppLifecycleState.inactive) {
-      c.dispose();
-      if (mounted) setState(() => _controller = null);
+    if (state == AppLifecycleState.paused) {
+      if (c != null && c.value.isInitialized) {
+        c.dispose();
+        if (mounted) setState(() => _controller = null);
+      }
     } else if (state == AppLifecycleState.resumed) {
-      _kameraBaslat(_kamera);
+      if (_controller == null && !_kameraGecisiVar) {
+        _kameraBaslat(_kamera);
+      }
     }
   }
 
@@ -439,7 +901,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     required IconData icon,
     VoidCallback? onTap,
     bool aktif = false,
-    Color? renk,
   }) {
     return Material(
       color: Colors.black.withValues(alpha: 0.35),
@@ -452,7 +913,9 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
           child: Icon(
             icon,
             size: 24,
-            color: aktif ? _vurgu : (renk ?? Colors.white),
+            color: onTap == null
+                ? Colors.white24
+                : (aktif ? _vurgu : Colors.white),
           ),
         ),
       ),
@@ -483,10 +946,8 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
           child: SliderTheme(
             data: SliderTheme.of(context).copyWith(
               trackHeight: 3,
-              thumbShape:
-                  const RoundSliderThumbShape(enabledThumbRadius: 7),
-              overlayShape:
-                  const RoundSliderOverlayShape(overlayRadius: 14),
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
               activeTrackColor: _vurgu,
               thumbColor: _vurgu,
             ),
@@ -510,21 +971,25 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     );
   }
 
-  Widget _deklansor() {
+  Widget _deklansor(bool hazir) {
+    final pasif = (_kaydediliyor || !hazir) && _geriSayim == null;
     return GestureDetector(
-      onTap: _kaydediliyor ? null : _fotografCek,
+      onTap: pasif ? null : _deklansorBasildi,
       child: Container(
         width: 72,
         height: 72,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 4),
+          border: Border.all(
+            color: pasif ? Colors.white38 : Colors.white,
+            width: 4,
+          ),
         ),
         padding: const EdgeInsets.all(5),
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: _kaydediliyor ? Colors.white38 : Colors.white,
+            color: pasif ? Colors.white24 : Colors.white,
           ),
           child: _kaydediliyor
               ? const Padding(
@@ -548,7 +1013,7 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
         child: SizedBox(
           width: boyut?.height ?? 1080,
           height: boyut?.width ?? 1920,
-          child: CameraPreview(c),
+          child: CameraPreview(c, key: ValueKey(c)),
         ),
       ),
     );
@@ -576,18 +1041,26 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
               const SizedBox(height: 20),
               FilledButton(
                 onPressed: () => _kameraBaslat(_kamera ?? _varsayilanKamera()),
-                child: const Text('Tekrar Dene'),
+                child: Text(metin('Tekrar Dene', 'Retry')),
               ),
             ],
           ),
         ),
       );
     }
-    return const Center(child: CircularProgressIndicator(color: _vurgu));
+    // Kamera açılırken tema sürsün: sadece küçük bir gösterge
+    return const Center(
+      child: SizedBox(
+        width: 36,
+        height: 36,
+        child: CircularProgressIndicator(
+          strokeWidth: 3,
+          color: _vurgu,
+        ),
+      ),
+    );
   }
 
-  // Kamera önizlemesi + referans resim katmanı + dokunma algılayıcısı.
-  // Oran moduna göre sarmalanmak üzere ayrı bir widget olarak tutuluyor.
   Widget _kameraKatmani() {
     final c = _controller;
     final hazir = c != null && c.value.isInitialized;
@@ -608,7 +1081,7 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
                         ? (Matrix4.identity()..scale(-1.0, 1.0, 1.0))
                         : Matrix4.identity(),
                     child: Image.file(
-                      widget.referansResim,
+                      _referans,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -616,8 +1089,12 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
               ),
             ),
           ),
-
-        // Tek parmak: resmi sürükle / iki parmak: zoom
+        if (hazir && _kilavuz)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(painter: _KilavuzPainter()),
+            ),
+          ),
         if (hazir)
           Positioned.fill(
             child: GestureDetector(
@@ -630,7 +1107,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     );
   }
 
-  // Seçili orana göre kamera katmanını sarar (tam ekran / 3:4 / 1:1).
   Widget _oranliGoster(Widget child) {
     switch (_oranModu) {
       case _OranModu.tam:
@@ -642,22 +1118,71 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     }
   }
 
-  Widget _altPanel(CameraController c) {
-    final digerKamera = _digerKamera();
+  // Üst bar: yarı şeffaf, kameranın üstünde
+  Widget _ustBar() {
+    final hazir = _controller != null && _controller!.value.isInitialized;
     return Container(
-      margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
       decoration: BoxDecoration(
-        color: _panel,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.black.withValues(alpha: 0.6),
+            Colors.transparent,
+          ],
+        ),
       ),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 20),
+      child: Row(
+        children: [
+          _yuvarlakButon(
+            icon: Icons.arrow_back_rounded,
+            onTap: () => Navigator.pop(context),
+          ),
+          const Spacer(),
+          _yuvarlakButon(
+            icon: Icons.flip_rounded,
+            onTap: () =>
+                setState(() => _overlayAynalandi = !_overlayAynalandi),
+            aktif: _overlayAynalandi,
+          ),
+          const SizedBox(width: 8),
+          _yuvarlakButon(icon: _oranIkon, onTap: _oranDegistir),
+          const SizedBox(width: 8),
+          _yuvarlakButon(
+            icon: _flasIkon,
+            onTap: hazir ? _flasDegistir : null,
+            aktif: _flas != FlashMode.off,
+          ),
+          const SizedBox(width: 8),
+          _yuvarlakButon(icon: Icons.more_horiz_rounded, onTap: _menuAc),
+        ],
+      ),
+    );
+  }
+
+  // Alt bar: yarı şeffaf, kameranın üstünde
+  Widget _altBar(bool hazir, CameraDescription? digerKamera) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [
+            _panel.withValues(alpha: 0.9),
+            _panel.withValues(alpha: 0.55),
+            Colors.transparent,
+          ],
+        ),
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           _sliderSatiri(
             ikon: Icons.opacity_rounded,
-            etiket: 'Referans',
+            etiket: metin('Referans', 'Reference'),
             degerText: '${(_seffaflik * 100).round()}%',
             deger: _seffaflik,
             min: 0,
@@ -667,46 +1192,27 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
           if (_maksZoom > 1.01)
             _sliderSatiri(
               ikon: Icons.zoom_out_rounded,
-              etiket: 'Yakınlaştırma',
+              etiket: metin('Yakınlaştırma', 'Zoom'),
               degerText: '${_zoom.toStringAsFixed(1)}x',
               deger: _zoom.clamp(1.0, _maksZoom).toDouble(),
               min: 1.0,
               max: _maksZoom,
               onChanged: _zoomAyarla,
             ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _yuvarlakButon(
-                icon: Icons.flip_rounded,
-                onTap: () =>
-                    setState(() => _overlayAynalandi = !_overlayAynalandi),
-                aktif: _overlayAynalandi,
-              ),
-              const SizedBox(width: 16),
-              _yuvarlakButon(
-                icon: _oranIkon,
-                onTap: _oranDegistir,
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              if (digerKamera != null)
-                _yuvarlakButon(
-                  icon: Icons.flip_camera_android_rounded,
-                  onTap: _kameraDegistir,
-                )
-              else
-                const SizedBox(width: 44),
-              _deklansor(),
               _yuvarlakButon(
-                icon: _flasIkon,
-                onTap: _flasDegistir,
-                aktif: _flas != FlashMode.off,
+                icon: Icons.photo_library_rounded,
+                onTap: _galeriyeGit,
+              ),
+              _deklansor(hazir),
+              _yuvarlakButon(
+                icon: Icons.flip_camera_android_rounded,
+                onTap: (digerKamera != null && hazir && !_kameraGecisiVar)
+                    ? _kameraDegistir
+                    : null,
               ),
             ],
           ),
@@ -717,16 +1223,55 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
 
   @override
   Widget build(BuildContext context) {
-    final c = _controller;
-    final hazir = c != null && c.value.isInitialized;
+    final hazir = _controller != null && _controller!.value.isInitialized;
+    final digerKamera = _digerKamera();
+
+    // Tünel arka planı: kamera hazır değilken ve oran modunda (siyah boşluk
+    // görünürken) tema sürsün. Tam ekranda kamera önizlemesi zaten kaplıyor,
+    // o yüzden orada tünel çizdirmiyoruz (performans).
+    final temaArkaPlani = !hazir || _oranModu != _OranModu.tam;
 
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const ColoredBox(color: Colors.black),
+          if (temaArkaPlani) const NeonTunel(),
+
+          // Kamera: oran modu burada uygulanır
           Center(child: _oranliGoster(_kameraKatmani())),
+
+          // Üst bar
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(bottom: false, child: _ustBar()),
+          ),
+
+          // Geri sayım (dokunuşu engellemez)
+          if (_geriSayim != null)
+            IgnorePointer(
+              child: Center(
+                child: Text(
+                  '$_geriSayim',
+                  style: const TextStyle(
+                    fontSize: 120,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    shadows: [Shadow(blurRadius: 16, color: Colors.black54)],
+                  ),
+                ),
+              ),
+            ),
+
+          // Alt bar
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(top: false, child: _altBar(hazir, digerKamera)),
+          ),
 
           // Flaş animasyonu
           IgnorePointer(
@@ -736,42 +1281,249 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
               child: Container(color: Colors.white),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
 
-          SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-                  child: Row(
-                    children: [
-                      _yuvarlakButon(
-                        icon: Icons.arrow_back_rounded,
-                        onTap: () => Navigator.pop(context),
-                      ),
-                      const Expanded(
-                        child: Text(
-                          'Pose!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.5,
-                            shadows: [
-                              Shadow(blurRadius: 8, color: Colors.black54),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 44),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                if (hazir) _altPanel(c),
-              ],
+// Üçte bir kılavuz çizgileri
+class _KilavuzPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = Colors.white.withValues(alpha: 0.35)
+      ..strokeWidth = 1;
+    for (int i = 1; i < 3; i++) {
+      final x = size.width * i / 3;
+      final y = size.height * i / 3;
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), p);
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+// ---------------------------------------------------------------------------
+// Galeri ekranı
+// ---------------------------------------------------------------------------
+
+class GalleryPage extends StatefulWidget {
+  const GalleryPage({super.key});
+
+  @override
+  State<GalleryPage> createState() => _GalleryPageState();
+}
+
+class _GalleryPageState extends State<GalleryPage> {
+  List<AssetEntity> _fotograflar = [];
+  bool _yukleniyor = true;
+  String? _hata;
+
+  @override
+  void initState() {
+    super.initState();
+    _yukle();
+  }
+
+  Future<void> _yukle() async {
+    final izin = await PhotoManager.requestPermissionExtend();
+    if (!izin.isAuth && !izin.hasAccess) {
+      setState(() {
+        _hata = metin(
+          'Galeriye erişim izni verilmedi.',
+          'Gallery access was not granted.',
+        );
+        _yukleniyor = false;
+      });
+      return;
+    }
+
+    try {
+      final albumler = await PhotoManager.getAssetPathList(
+        type: RequestType.image,
+      );
+
+      AssetPathEntity? hedef;
+      for (final a in albumler) {
+        if (a.name == 'Pose!') {
+          hedef = a;
+          break;
+        }
+      }
+      hedef ??= albumler.isNotEmpty ? albumler.first : null;
+
+      if (hedef == null) {
+        setState(() {
+          _fotograflar = [];
+          _yukleniyor = false;
+        });
+        return;
+      }
+
+      final liste = await hedef.getAssetListPaged(page: 0, size: 200);
+      setState(() {
+        _fotograflar = liste;
+        _yukleniyor = false;
+      });
+    } catch (e) {
+      setState(() {
+        _hata = metin(
+          'Fotoğraflar yüklenemedi: $e',
+          'Could not load photos: $e',
+        );
+        _yukleniyor = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: _arkaPlan,
+      appBar: AppBar(
+        backgroundColor: _arkaPlan,
+        title: Text(metin('Galeri', 'Gallery')),
+      ),
+      body: RefreshIndicator(
+        onRefresh: () {
+          setState(() => _yukleniyor = true);
+          return _yukle();
+        },
+        child: _icerik(),
+      ),
+    );
+  }
+
+  Widget _icerik() {
+    if (_yukleniyor) {
+      return const Center(child: CircularProgressIndicator(color: _vurgu));
+    }
+    if (_hata != null) {
+      return ListView(
+        children: [
+          const SizedBox(height: 120),
+          const Icon(Icons.lock_outline_rounded,
+              size: 56, color: Colors.white38),
+          const SizedBox(height: 16),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Text(
+                _hata!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white70),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Center(
+            child: FilledButton(
+              onPressed: openAppSettings,
+              child: Text(metin('Ayarları Aç', 'Open Settings')),
             ),
           ),
         ],
+      );
+    }
+    if (_fotograflar.isEmpty) {
+      return Center(
+        child: Text(
+          metin('Henüz fotoğraf yok.', 'No photos yet.'),
+          style: const TextStyle(color: Colors.white54),
+        ),
+      );
+    }
+    return GridView.builder(
+      padding: const EdgeInsets.all(4),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 4,
+        mainAxisSpacing: 4,
+      ),
+      itemCount: _fotograflar.length,
+      itemBuilder: (context, i) {
+        final foto = _fotograflar[i];
+        return GestureDetector(
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => FotoDetayPage(asset: foto),
+            ),
+          ),
+          child: FutureBuilder<Uint8List?>(
+            future: foto.thumbnailDataWithSize(const ThumbnailSize(300, 300)),
+            builder: (context, snapshot) {
+              if (!snapshot.hasData) {
+                return Container(color: Colors.white10);
+              }
+              return Image.memory(snapshot.data!, fit: BoxFit.cover);
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fotoğraf detayı: tam ekran, yakınlaştırılabilir, paylaşılabilir
+// ---------------------------------------------------------------------------
+
+class FotoDetayPage extends StatelessWidget {
+  final AssetEntity asset;
+
+  const FotoDetayPage({super.key, required this.asset});
+
+  Future<void> _paylas(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final dosya = await asset.file;
+    if (dosya == null) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(metin(
+            'Fotoğraf paylaşılamadı.',
+            'Could not share photo.',
+          )),
+        ),
+      );
+      return;
+    }
+    await Share.shareXFiles(
+      [XFile(dosya.path)],
+      text: metin('Pose! ile çekildi', 'Taken with Pose!'),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share_rounded),
+            onPressed: () => _paylas(context),
+          ),
+        ],
+      ),
+      body: Center(
+        child: InteractiveViewer(
+          minScale: 1,
+          maxScale: 5,
+          child: FutureBuilder<Uint8List?>(
+            future: asset.originBytes,
+            builder: (context, snapshot) {
+              if (!snapshot.hasData) {
+                return const CircularProgressIndicator(color: _vurgu);
+              }
+              return Image.memory(snapshot.data!);
+            },
+          ),
+        ),
       ),
     );
   }
