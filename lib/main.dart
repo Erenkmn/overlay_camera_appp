@@ -1,12 +1,13 @@
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:gal/gal.dart';
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
@@ -69,17 +70,27 @@ class PoseApp extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Süresiz neon dikdörtgen tüneli
-//
-// Performans notları:
-//  - Blur (MaskFilter) yok: her karede pahalı, kasmanın asıl sebebi buydu.
-//  - Sadece tünelin kendi katmanı (RepaintBoundary) yeniden çizilir.
-//  - Painter, Listenable'ı doğrudan dinler: her karede widget ağacı yeniden kurulmaz.
-//  - Ticker TickerMode ile durdurulabilir: başka sayfa açılınca tünel durur.
+// Poz ölçüsü: gövde merkezi ve gövde boyu (resim oranlarıyla)
 // ---------------------------------------------------------------------------
 
-// Tünelin "aktif süresi". Ticker durunca bu da durur, geri gelince
-// kaldığı yerden devam eder (sıçrama olmaz).
+class _PozOlcu {
+  final Offset capa; // gövde merkezi, resmin 0..1 oranında
+  final double boy; // omuz-kalça mesafesi, resim yüksekliğinin oranı
+  final double genislik; // resim genişliği (px)
+  final double yukseklik; // resim yüksekliği (px)
+
+  const _PozOlcu({
+    required this.capa,
+    required this.boy,
+    required this.genislik,
+    required this.yukseklik,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Süresiz neon dikdörtgen tüneli
+// ---------------------------------------------------------------------------
+
 class _SureBildirici extends ChangeNotifier {
   double sure = 0;
 
@@ -109,7 +120,6 @@ class _NeonTunelState extends State<NeonTunel>
       final toplam = elapsed.inMicroseconds / 1000000.0;
       final delta = toplam - _sonToplam;
       _sonToplam = toplam;
-      // Ticker durdurulup açıldığında oluşan büyük boşluğu sınırla
       _bildirici.ilerlet(math.min(delta, 0.05));
     });
     _ticker.start();
@@ -147,15 +157,13 @@ class _TunelPainter extends CustomPainter {
     Color(0xFF7CFF6B), // neon yeşil
   ];
 
-  // Paint nesneleri bir kez oluşturulur, her karede yeniden alloc edilmez
   final Paint _parilti = Paint()..style = PaintingStyle.stroke;
   final Paint _cizgi = Paint()..style = PaintingStyle.stroke;
 
-  // Toplam ilerleme (döngü sayısı): başta hızlı, sonra yavaş ama asla durmayan akış.
   double _ilerleme(double t) {
-    const v0 = 1.4; // başlangıç hızı (döngü/sn)
-    const vInf = 0.07; // sonsuz zamandaki yavaş hız
-    const tau = 0.9; // yavaşlama süresi sabiti
+    const v0 = 1.4;
+    const vInf = 0.07;
+    const tau = 0.9;
     return vInf * t + (v0 - vInf) * tau * (1 - math.exp(-t / tau));
   }
 
@@ -166,7 +174,6 @@ class _TunelPainter extends CustomPainter {
     final merkez = size.center(Offset.zero);
 
     for (int i = 0; i < adet; i++) {
-      // 0 = uzak ve küçük, 1 = yakın ve ekranı aşan büyüklük
       final d = (i / adet + ilerleme) % 1.0;
       final olcek = 0.06 + math.pow(d, 2.0).toDouble() * 1.5;
 
@@ -176,7 +183,6 @@ class _TunelPainter extends CustomPainter {
         height: size.height * olcek,
       );
 
-      // Başta ve sonda solarak kaybolur
       final opak = (d < 0.25 ? d / 0.25 : (1 - d) / 0.75)
           .clamp(0.0, 1.0)
           .toDouble();
@@ -184,12 +190,10 @@ class _TunelPainter extends CustomPainter {
       final renk = _renkler[i % _renkler.length];
       final kalinlik = 1.0 + 4.0 * d;
 
-      // Parıltı: blur yok, daha geniş ve şeffaf bir çizgi
       _parilti.strokeWidth = kalinlik * 4;
       _parilti.color = renk.withValues(alpha: 0.18 * opak);
       canvas.drawRect(rect, _parilti);
 
-      // Keskin neon çizgi
       _cizgi.strokeWidth = kalinlik;
       _cizgi.color = renk.withValues(alpha: opak);
       canvas.drawRect(rect, _cizgi);
@@ -202,7 +206,7 @@ class _TunelPainter extends CustomPainter {
 }
 
 // ---------------------------------------------------------------------------
-// Ana ekran: tünel arka planda, Pose! büyüyerek sabitlenir, butonlar sonra gelir
+// Ana ekran
 // ---------------------------------------------------------------------------
 
 class HomePage extends StatefulWidget {
@@ -218,8 +222,6 @@ class _HomePageState extends State<HomePage>
   late final Animation<double> _yaziOlcek;
   late final Animation<double> _yaziOpak;
   bool _butonlarGorunur = false;
-
-  // Başka sayfa açılınca tünel durur, geri dönünce devam eder
   bool _tunelAktif = true;
 
   @override
@@ -248,7 +250,6 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
-  // Yeni sayfa açarken tüneli durdur, dönünce tekrar başlat
   void _sayfayaGit(Widget sayfa) {
     setState(() => _tunelAktif = false);
     Navigator.push(
@@ -293,13 +294,11 @@ class _HomePageState extends State<HomePage>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Süresiz neon tünel (arka plan). Başka sayfadayken durur.
           TickerMode(
             enabled: _tunelAktif,
             child: const NeonTunel(),
           ),
 
-          // Alt kısmı okunur yapan karartma
           const Positioned.fill(
             child: IgnorePointer(
               child: DecoratedBox(
@@ -314,7 +313,6 @@ class _HomePageState extends State<HomePage>
             ),
           ),
 
-          // Ortadaki "Pose!" yazısı: büyüyerek sabitlenir
           Center(
             child: RepaintBoundary(
               child: FadeTransition(
@@ -339,7 +337,6 @@ class _HomePageState extends State<HomePage>
             ),
           ),
 
-          // Alt kısım: açıklama + butonlar
           Positioned(
             left: 0,
             right: 0,
@@ -444,7 +441,7 @@ class CameraOverlayPage extends StatefulWidget {
 }
 
 class _CameraOverlayPageState extends State<CameraOverlayPage>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   CameraController? _controller;
   CameraDescription? _kamera;
 
@@ -452,9 +449,30 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   File? _sonCekim;
 
   double _seffaflik = 0.5;
+
   double _zoom = 1.0;
   double _maksZoom = 1.0;
-  double? _baslangicZoom;
+
+  double _refOlcek = 1.0;
+  double _refBaslangicOlcek = 1.0;
+  Offset _overlayOffset = Offset.zero;
+
+  late final AnimationController _oturtCtrl;
+  double _oturtBaslangicOlcek = 1.0;
+  Offset _oturtBaslangicOffset = Offset.zero;
+
+  // Poz hizalama
+  final PoseDetector _pozDedektoru = PoseDetector(
+    options: PoseDetectorOptions(mode: PoseDetectionMode.single),
+  );
+  _PozOlcu? _refPoz;
+  bool _pozIsleniyor = false;
+  final GlobalKey _kameraKey = GlobalKey();
+
+  // Canlı kare akışı: yalnızca en güncel kare tutulur. Çift tıklamada
+  // anlık analiz için kullanılır (fotoğraf çekmeye gerek kalmaz).
+  CameraImage? _sonKare;
+  bool _akisBasladi = false;
 
   FlashMode _flas = FlashMode.off;
   bool _kaydediliyor = false;
@@ -463,10 +481,9 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   String? _hata;
 
   bool _overlayAynalandi = false;
-  Offset _overlayOffset = Offset.zero;
   _OranModu _oranModu = _OranModu.tam;
 
-  int _zamanlayici = 0; // 0 = kapalı, yoksa saniye
+  int _zamanlayici = 0;
   int? _geriSayim;
   bool _geriSayimIptal = false;
   bool _kilavuz = false;
@@ -477,12 +494,25 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     FlashMode.always,
   ];
 
+  // Cihaz yönelimi → döndürme telafisi (derece)
+  static const Map<DeviceOrientation, int> _yonler = {
+    DeviceOrientation.portraitUp: 0,
+    DeviceOrientation.landscapeLeft: 90,
+    DeviceOrientation.portraitDown: 180,
+    DeviceOrientation.landscapeRight: 270,
+  };
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _oturtCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    )..addListener(_oturtAdimi);
     _kamera = _varsayilanKamera();
     _kameraBaslat(_kamera);
+    _refPozHesapla();
   }
 
   CameraDescription? _varsayilanKamera() {
@@ -502,7 +532,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     return null;
   }
 
-  // Önce eski kamera kapanır, kısa bekleme, sonra yeni kamera açılır.
   Future<void> _kameraBaslat(CameraDescription? kamera) async {
     if (kamera == null) {
       if (mounted) {
@@ -515,6 +544,9 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     }
     if (_kameraGecisiVar) return;
     _kameraGecisiVar = true;
+
+    _sonKare = null;
+    _akisBasladi = false;
 
     final eski = _controller;
     if (mounted) {
@@ -535,7 +567,15 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
         : [ResolutionPreset.high, ResolutionPreset.medium];
 
     for (final preset in presetler) {
-      final yeni = CameraController(kamera, preset, enableAudio: false);
+      final yeni = CameraController(
+        kamera,
+        preset,
+        enableAudio: false,
+        // Görüntü akışını ML Kit'in Android'de desteklediği NV21 biçiminde al
+        imageFormatGroup: Platform.isAndroid
+            ? ImageFormatGroup.nv21
+            : ImageFormatGroup.bgra8888,
+      );
       try {
         await yeni.initialize();
 
@@ -557,6 +597,7 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
           return;
         }
         setState(() => _controller = yeni);
+        await _akisiBaslat(yeni);
         _kameraGecisiVar = false;
         return;
       } catch (e, s) {
@@ -637,19 +678,299 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     } catch (_) {}
   }
 
-  void _olcekBasla(ScaleStartDetails detay) {
-    _baslangicZoom = _zoom;
-  }
+  // -------------------------------------------------------------------------
+  // Poz tespiti
+  // -------------------------------------------------------------------------
 
-  void _olcekGuncelle(ScaleUpdateDetails detay) {
-    if (detay.pointerCount >= 2 && _maksZoom > 1.01) {
-      _zoomAyarla((_baslangicZoom ?? 1.0) * detay.scale);
-    } else if (detay.pointerCount == 1) {
-      setState(() => _overlayOffset += detay.focalPointDelta);
+  // Canlı kare akışını başlatır; her karede yalnızca en güncel olanı saklar.
+  Future<void> _akisiBaslat(CameraController c) async {
+    if (_akisBasladi || !c.value.isInitialized) return;
+    try {
+      await c.startImageStream((kare) => _sonKare = kare);
+      _akisBasladi = true;
+    } catch (e) {
+      _akisBasladi = false;
+      debugPrint('Görüntü akışı başlatılamadı: $e');
     }
   }
 
-  // Deklanşör: zamanlayıcı varsa geri sayım, geri sayım sürerken basılırsa iptal
+  Future<void> _akisiDurdur() async {
+    final c = _controller;
+    _akisBasladi = false;
+    if (c == null || !c.value.isInitialized) return;
+    try {
+      await c.stopImageStream();
+    } catch (_) {}
+  }
+
+  // Bir resimde omuz ve kalça noktalarını bulup gövde ölçüsünü çıkarır.
+  Future<_PozOlcu?> _pozOlc(File dosya) async {
+    final bytes = await dosya.readAsBytes();
+    final codec = await ui.instantiateImageCodec(bytes);
+    final frame = await codec.getNextFrame();
+    final w = frame.image.width.toDouble();
+    final h = frame.image.height.toDouble();
+    frame.image.dispose();
+
+    final pozlar = await _pozDedektoru.processImage(
+      InputImage.fromFilePath(dosya.path),
+    );
+    if (pozlar.isEmpty) return null;
+    return _isaretlerdenOlc(pozlar.first, w, h);
+  }
+
+  // Canlı kameradan gelen karede (Android'de NV21, tek düzlem) poz ölçüsü çıkarır.
+  Future<_PozOlcu?> _karedenPozOlc(
+    CameraImage kare,
+    CameraController c,
+  ) async {
+    if (kare.planes.isEmpty) return null;
+    final duzlem = kare.planes.first;
+
+    final pozlar = await _pozDedektoru.processImage(
+      InputImage.fromBytes(
+        bytes: duzlem.bytes,
+        metadata: InputImageMetadata(
+          size: Size(kare.width.toDouble(), kare.height.toDouble()),
+          rotation: _cevirme(c),
+          format: Platform.isAndroid
+              ? InputImageFormat.nv21
+              : InputImageFormat.bgra8888,
+          bytesPerRow: duzlem.bytesPerRow,
+        ),
+      ),
+    );
+    if (pozlar.isEmpty) return null;
+
+    // ML Kit koordinatları döndürme uygulanmış (dik) görüntü uzayında döner.
+    final dikMi = _cevirmeDerecesi(c) % 180 != 0;
+    final w = (dikMi ? kare.height : kare.width).toDouble();
+    final h = (dikMi ? kare.width : kare.height).toDouble();
+    return _isaretlerdenOlc(pozlar.first, w, h);
+  }
+
+  // Kareyi ML Kit'e vermeden önce uygulanacak döndürme.
+  InputImageRotation _cevirme(CameraController c) {
+    return InputImageRotationValue.fromRawValue(_cevirmeDerecesi(c)) ??
+        InputImageRotation.rotation0deg;
+  }
+
+  // Sensör ve cihaz yönelimini birleştirip döndürme derecesini hesaplar.
+  int _cevirmeDerecesi(CameraController c) {
+    final sensor = c.description.sensorOrientation;
+    var donus = _yonler[c.value.deviceOrientation] ?? 0;
+    if (c.description.lensDirection == CameraLensDirection.front) {
+      donus = (sensor + donus) % 360;
+      donus = (360 - donus) % 360;
+    } else {
+      donus = (sensor - donus + 360) % 360;
+    }
+    return donus;
+  }
+
+  // Omuz/kalça noktalarından gövde merkezini ve boyunu çıkarır.
+  _PozOlcu? _isaretlerdenOlc(Pose poz, double w, double h) {
+    final p = poz.landmarks;
+    final ls = p[PoseLandmarkType.leftShoulder];
+    final rs = p[PoseLandmarkType.rightShoulder];
+    final lh = p[PoseLandmarkType.leftHip];
+    final rh = p[PoseLandmarkType.rightHip];
+    if (ls == null || rs == null || lh == null || rh == null) return null;
+    if (ls.likelihood < 0.5 ||
+        rs.likelihood < 0.5 ||
+        lh.likelihood < 0.5 ||
+        rh.likelihood < 0.5) {
+      return null;
+    }
+
+    final omuzX = (ls.x + rs.x) / 2;
+    final omuzY = (ls.y + rs.y) / 2;
+    final kalcaX = (lh.x + rh.x) / 2;
+    final kalcaY = (lh.y + rh.y) / 2;
+
+    final capaX = (omuzX + kalcaX) / 2;
+    final capaY = (omuzY + kalcaY) / 2;
+    final boyPx = math.sqrt(
+      math.pow(kalcaX - omuzX, 2) + math.pow(kalcaY - omuzY, 2),
+    );
+
+    return _PozOlcu(
+      capa: Offset(capaX / w, capaY / h),
+      boy: boyPx / h,
+      genislik: w,
+      yukseklik: h,
+    );
+  }
+
+  Future<void> _refPozHesapla() async {
+    _refPoz = null;
+    final poz = await _pozOlc(_referans);
+    if (!mounted) return;
+    setState(() => _refPoz = poz);
+    if (poz == null) {
+      _bilgi(metin(
+        'Referans fotoğrafta poz bulunamadı.',
+        'No pose found in reference photo.',
+      ));
+    }
+  }
+
+  // Çift tıklama: o andaki canlı kare çözümlenir, referans pozla hizalanır.
+  // Fotoğraf çekilmez, kamera yeniden başlatılmaz: titreme olmaz, zoom korunur.
+  Future<void> _pozaGoreOtur() async {
+    if (_pozIsleniyor || _kaydediliyor) return;
+    final c = _controller;
+    if (c == null || !c.value.isInitialized) return;
+
+    final ref = _refPoz;
+    if (ref == null) {
+      _bilgi(metin(
+        'Referansta poz yok, hizalanamıyor.',
+        'No pose in reference, cannot align.',
+      ));
+      return;
+    }
+
+    setState(() => _pozIsleniyor = true);
+    try {
+      final kare = _sonKare;
+      final _PozOlcu? kadraj;
+      if (kare != null) {
+        kadraj = await _karedenPozOlc(kare, c);
+      } else {
+        // Görüntü akışı desteklenmiyorsa tek karelik çekimle dene
+        kadraj = await _pozOlc(File((await c.takePicture()).path));
+      }
+
+      if (!mounted) return;
+      if (kadraj == null) {
+        _bilgi(metin(
+          'Kadrajda poz bulunamadı.',
+          'No pose found in frame.',
+        ));
+        return;
+      }
+
+      final kutu = _kameraKey.currentContext?.size;
+      if (kutu == null) return;
+      _oturtAnimasyonsuz(kadraj, ref, kutu);
+    } catch (e) {
+      _bilgi(metin('Poz hizalanamadı: $e', 'Could not align pose: $e'));
+    } finally {
+      if (mounted) setState(() => _pozIsleniyor = false);
+    }
+  }
+
+  // Referansın gövdesini kadraj gövdesine göre ölçekler ve kaydırır.
+  void _oturtAnimasyonsuz(_PozOlcu kadraj, _PozOlcu ref, Size kutu) {
+    // Kadraj karesi de önizleme gibi kutuyu "cover" ile kaplar; kırpılan
+    // eksende oran kaymasını önlemek için görünür boyut hesaplanır.
+    final kKap = math.max(
+      kutu.width / kadraj.genislik,
+      kutu.height / kadraj.yukseklik,
+    );
+    final gorunenW = kadraj.genislik * kKap;
+    final gorunenH = kadraj.yukseklik * kKap;
+
+    // Kadrajdaki gövde merkezi ve boyu, çerçevenin merkezine göre
+    final hedefX = (kadraj.capa.dx - 0.5) * gorunenW;
+    final hedefY = (kadraj.capa.dy - 0.5) * gorunenH;
+    final hedefBoy = kadraj.boy * gorunenH;
+
+    // Referans, ölçek 1'de kutuyu cover ile kaplar
+    final cover = math.max(
+      kutu.width / ref.genislik,
+      kutu.height / ref.yukseklik,
+    );
+    final gorselW = ref.genislik * cover;
+    final gorselH = ref.yukseklik * cover;
+
+    // Gövde boyunu kadrajdakine eşitle
+    final mevcutBoy = ref.boy * gorselH;
+    if (mevcutBoy <= 0) return;
+    final yeniOlcek = (hedefBoy / mevcutBoy).clamp(0.3, 5.0).toDouble();
+
+    // Referansın gövde merkezi, görselin merkezine göre
+    final refAnkorX = (ref.capa.dx - 0.5) * gorselW;
+    final refAnkorY = (ref.capa.dy - 0.5) * gorselH;
+
+    // Ayna açıksa x ekseni ters çevrilmiş demektir
+    final sx = _overlayAynalandi ? -yeniOlcek : yeniOlcek;
+
+    setState(() {
+      _refOlcek = yeniOlcek;
+      _overlayOffset = Offset(
+        hedefX - sx * refAnkorX,
+        hedefY - yeniOlcek * refAnkorY,
+      );
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Referans resim: büyüt/küçült, sürükle, kameraya oturt
+  // -------------------------------------------------------------------------
+
+  void _refOlcekBasla(ScaleStartDetails detay) {
+    if (_oturtCtrl.isAnimating) _oturtCtrl.stop();
+    _refBaslangicOlcek = _refOlcek;
+  }
+
+  void _refOlcekGuncelle(ScaleUpdateDetails detay) {
+    setState(() {
+      _refOlcek = (_refBaslangicOlcek * detay.scale).clamp(0.3, 5.0).toDouble();
+      _overlayOffset += detay.focalPointDelta;
+    });
+  }
+
+  // Menüden: resim ölçek 1, konum sıfır (kamera çerçevesine oturur), animasyonlu
+  void _kameraCerceveyeOtur() {
+    _oturtBaslangicOlcek = _refOlcek;
+    _oturtBaslangicOffset = _overlayOffset;
+    _oturtCtrl.forward(from: 0);
+  }
+
+  void _oturtAdimi() {
+    final t = Curves.easeOutCubic.transform(_oturtCtrl.value);
+    setState(() {
+      _refOlcek = _oturtBaslangicOlcek + (1.0 - _oturtBaslangicOlcek) * t;
+      _overlayOffset = Offset.lerp(_oturtBaslangicOffset, Offset.zero, t)!;
+    });
+  }
+
+  Future<void> _referansiDegistir() async {
+    final secilen = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (secilen == null || !mounted) return;
+    _oturtCtrl.stop();
+    setState(() {
+      _referans = File(secilen.path);
+      _refOlcek = 1.0;
+      _overlayOffset = Offset.zero;
+    });
+    _refPozHesapla();
+  }
+
+  void _sonCekimiReferansYap() {
+    final f = _sonCekim;
+    if (f == null) {
+      _bilgi(metin(
+        'Bu oturumda henüz çekim yok.',
+        'No photo taken in this session yet.',
+      ));
+      return;
+    }
+    _oturtCtrl.stop();
+    setState(() {
+      _referans = f;
+      _refOlcek = 1.0;
+      _overlayOffset = Offset.zero;
+    });
+    _refPozHesapla();
+  }
+
+  // -------------------------------------------------------------------------
+  // Deklanşör, çekim
+  // -------------------------------------------------------------------------
+
   Future<void> _deklansorBasildi() async {
     if (_geriSayim != null) {
       _geriSayimIptal = true;
@@ -678,6 +999,8 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
 
     setState(() => _kaydediliyor = true);
     try {
+      // Çekim, canlı kare akışıyla aynı anda yapılamaz
+      await _akisiDurdur();
       final XFile foto = await c.takePicture();
       _sonCekim = File(foto.path);
 
@@ -703,6 +1026,8 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
         'Could not save photo: $e',
       ));
     } finally {
+      // Kamera yeniden başlatılmadıysa canlı kare akışını geri aç
+      if (_controller == c) await _akisiBaslat(c);
       if (mounted) setState(() => _kaydediliyor = false);
     }
   }
@@ -745,36 +1070,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     );
   }
 
-  // Referans işlemleri
-  void _referansiOrtala() {
-    setState(() => _overlayOffset = Offset.zero);
-  }
-
-  Future<void> _referansiDegistir() async {
-    final secilen = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (secilen == null || !mounted) return;
-    setState(() {
-      _referans = File(secilen.path);
-      _overlayOffset = Offset.zero;
-    });
-  }
-
-  void _sonCekimiReferansYap() {
-    final f = _sonCekim;
-    if (f == null) {
-      _bilgi(metin(
-        'Bu oturumda henüz çekim yok.',
-        'No photo taken in this session yet.',
-      ));
-      return;
-    }
-    setState(() {
-      _referans = f;
-      _overlayOffset = Offset.zero;
-    });
-  }
-
-  // Üç nokta menüsü: alt sayfa
   void _menuAc() {
     showModalBottomSheet(
       context: context,
@@ -847,12 +1142,13 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.center_focus_strong_rounded),
-                      title: Text(
-                        metin('Referansı ortala', 'Center reference'),
-                      ),
+                      title: Text(metin(
+                        'Referansı kameraya oturt',
+                        'Fit reference to camera',
+                      )),
                       onTap: () {
                         Navigator.pop(sheetCtx);
-                        _referansiOrtala();
+                        _kameraCerceveyeOtur();
                       },
                     ),
                     ListTile(
@@ -895,6 +1191,8 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     final c = _controller;
     if (state == AppLifecycleState.paused) {
       if (c != null && c.value.isInitialized) {
+        _sonKare = null;
+        _akisBasladi = false;
         c.dispose();
         if (mounted) setState(() => _controller = null);
       }
@@ -908,6 +1206,9 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _oturtCtrl.dispose();
+    _pozDedektoru.close();
+    _sonKare = null;
     _controller?.dispose();
     super.dispose();
   }
@@ -1083,9 +1384,11 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     final c = _controller;
     final hazir = c != null && c.value.isInitialized;
     return Stack(
+      key: _kameraKey,
       fit: StackFit.expand,
       children: [
         if (hazir) _kameraOnizleme(c) else _yukleniyorVeyaHata(),
+
         if (hazir)
           Positioned.fill(
             child: IgnorePointer(
@@ -1095,9 +1398,11 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
                   offset: _overlayOffset,
                   child: Transform(
                     alignment: Alignment.center,
-                    transform: _overlayAynalandi
-                        ? (Matrix4.identity()..scale(-1.0, 1.0, 1.0))
-                        : Matrix4.identity(),
+                    transform: Matrix4.identity()
+                      ..scale(
+                        _overlayAynalandi ? -_refOlcek : _refOlcek,
+                        _refOlcek,
+                      ),
                     child: Image.file(
                       _referans,
                       fit: BoxFit.cover,
@@ -1107,18 +1412,64 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
               ),
             ),
           ),
+
         if (hazir && _kilavuz)
           Positioned.fill(
             child: IgnorePointer(
               child: CustomPaint(painter: _KilavuzPainter()),
             ),
           ),
+
+        // Poz hizalanırken küçük gösterge
+        if (_pozIsleniyor)
+          Positioned(
+            top: 16,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: _vurgu,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        metin('Poz hizalanıyor…', 'Aligning pose…'),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
         if (hazir)
           Positioned.fill(
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
-              onScaleStart: _olcekBasla,
-              onScaleUpdate: _olcekGuncelle,
+              onScaleStart: _refOlcekBasla,
+              onScaleUpdate: _refOlcekGuncelle,
+              onDoubleTap: _pozaGoreOtur,
             ),
           ),
       ],
@@ -1136,7 +1487,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     }
   }
 
-  // Üst bar: yarı şeffaf, kameranın üstünde
   Widget _ustBar() {
     final hazir = _controller != null && _controller!.value.isInitialized;
     return Container(
@@ -1179,7 +1529,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     );
   }
 
-  // Alt bar: yarı şeffaf, kameranın üstünde
   Widget _altBar(bool hazir, CameraDescription? digerKamera) {
     return Container(
       width: double.infinity,
@@ -1244,16 +1593,13 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     final hazir = _controller != null && _controller!.value.isInitialized;
     final digerKamera = _digerKamera();
 
-    // Kamera sayfasında tünel yok: kamera açılırken sadece küçük gösterge var.
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Kamera: oran modu burada uygulanır
           Center(child: _oranliGoster(_kameraKatmani())),
 
-          // Üst bar
           Positioned(
             top: 0,
             left: 0,
@@ -1261,7 +1607,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
             child: SafeArea(bottom: false, child: _ustBar()),
           ),
 
-          // Geri sayım (dokunuşu engellemez)
           if (_geriSayim != null)
             IgnorePointer(
               child: Center(
@@ -1277,7 +1622,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
               ),
             ),
 
-          // Alt bar
           Positioned(
             bottom: 0,
             left: 0,
@@ -1285,7 +1629,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
             child: SafeArea(top: false, child: _altBar(hazir, digerKamera)),
           ),
 
-          // Flaş animasyonu
           IgnorePointer(
             child: AnimatedOpacity(
               opacity: _flasYanibi ? 0.85 : 0.0,
@@ -1481,7 +1824,7 @@ class _GalleryPageState extends State<GalleryPage> {
 }
 
 // ---------------------------------------------------------------------------
-// Fotoğraf detayı: tam ekran, yakınlaştırılabilir, paylaşılabilir
+// Fotoğraf detayı
 // ---------------------------------------------------------------------------
 
 class FotoDetayPage extends StatelessWidget {
