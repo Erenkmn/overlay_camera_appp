@@ -70,8 +70,24 @@ class PoseApp extends StatelessWidget {
 
 // ---------------------------------------------------------------------------
 // Süresiz neon dikdörtgen tüneli
-// Başta hızlı, zamanla yavaşlar ama asla tamamen durmaz.
+//
+// Performans notları:
+//  - Blur (MaskFilter) yok: her karede pahalı, kasmanın asıl sebebi buydu.
+//  - Sadece tünelin kendi katmanı (RepaintBoundary) yeniden çizilir.
+//  - Painter, Listenable'ı doğrudan dinler: her karede widget ağacı yeniden kurulmaz.
+//  - Ticker TickerMode ile durdurulabilir: başka sayfa açılınca tünel durur.
 // ---------------------------------------------------------------------------
+
+// Tünelin "aktif süresi". Ticker durunca bu da durur, geri gelince
+// kaldığı yerden devam eder (sıçrama olmaz).
+class _SureBildirici extends ChangeNotifier {
+  double sure = 0;
+
+  void ilerlet(double delta) {
+    sure += delta;
+    notifyListeners();
+  }
+}
 
 class NeonTunel extends StatefulWidget {
   const NeonTunel({super.key});
@@ -83,13 +99,18 @@ class NeonTunel extends StatefulWidget {
 class _NeonTunelState extends State<NeonTunel>
     with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
-  final ValueNotifier<double> _sure = ValueNotifier<double>(0);
+  final _SureBildirici _bildirici = _SureBildirici();
+  double _sonToplam = 0;
 
   @override
   void initState() {
     super.initState();
     _ticker = createTicker((elapsed) {
-      _sure.value = elapsed.inMicroseconds / 1000000.0;
+      final toplam = elapsed.inMicroseconds / 1000000.0;
+      final delta = toplam - _sonToplam;
+      _sonToplam = toplam;
+      // Ticker durdurulup açıldığında oluşan büyük boşluğu sınırla
+      _bildirici.ilerlet(math.min(delta, 0.05));
     });
     _ticker.start();
   }
@@ -97,28 +118,25 @@ class _NeonTunelState extends State<NeonTunel>
   @override
   void dispose() {
     _ticker.dispose();
-    _sure.dispose();
+    _bildirici.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<double>(
-      valueListenable: _sure,
-      builder: (context, t, _) {
-        return CustomPaint(
-          painter: _TunelPainter(t),
-          size: Size.infinite,
-        );
-      },
+    return RepaintBoundary(
+      child: CustomPaint(
+        painter: _TunelPainter(_bildirici),
+        size: Size.infinite,
+      ),
     );
   }
 }
 
 class _TunelPainter extends CustomPainter {
-  final double sure; // saniye
+  final _SureBildirici bildirici;
 
-  const _TunelPainter(this.sure);
+  _TunelPainter(this.bildirici) : super(repaint: bildirici);
 
   static const List<Color> _renkler = [
     Color(0xFFB266FF), // neon mor
@@ -129,8 +147,11 @@ class _TunelPainter extends CustomPainter {
     Color(0xFF7CFF6B), // neon yeşil
   ];
 
-  // Toplam ilerleme (döngü sayısı): başta hızlı, sonra yavaş bir akış.
-  // Hız, v0'dan vInf'e üstel olarak düşer; vInf > 0 olduğu için asla durmaz.
+  // Paint nesneleri bir kez oluşturulur, her karede yeniden alloc edilmez
+  final Paint _parilti = Paint()..style = PaintingStyle.stroke;
+  final Paint _cizgi = Paint()..style = PaintingStyle.stroke;
+
+  // Toplam ilerleme (döngü sayısı): başta hızlı, sonra yavaş ama asla durmayan akış.
   double _ilerleme(double t) {
     const v0 = 1.4; // başlangıç hızı (döngü/sn)
     const vInf = 0.07; // sonsuz zamandaki yavaş hız
@@ -140,8 +161,8 @@ class _TunelPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const adet = 12;
-    final ilerleme = _ilerleme(sure);
+    const adet = 10;
+    final ilerleme = _ilerleme(bildirici.sure);
     final merkez = size.center(Offset.zero);
 
     for (int i = 0; i < adet; i++) {
@@ -163,30 +184,21 @@ class _TunelPainter extends CustomPainter {
       final renk = _renkler[i % _renkler.length];
       final kalinlik = 1.0 + 4.0 * d;
 
-      // Neon parıltı
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = kalinlik * 3
-          ..color = renk.withValues(alpha: 0.35 * opak)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-      );
+      // Parıltı: blur yok, daha geniş ve şeffaf bir çizgi
+      _parilti.strokeWidth = kalinlik * 4;
+      _parilti.color = renk.withValues(alpha: 0.18 * opak);
+      canvas.drawRect(rect, _parilti);
 
-      // Keskin çizgi
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = kalinlik
-          ..color = renk.withValues(alpha: opak),
-      );
+      // Keskin neon çizgi
+      _cizgi.strokeWidth = kalinlik;
+      _cizgi.color = renk.withValues(alpha: opak);
+      canvas.drawRect(rect, _cizgi);
     }
   }
 
   @override
   bool shouldRepaint(covariant _TunelPainter oldDelegate) =>
-      oldDelegate.sure != sure;
+      oldDelegate.bildirici != bildirici;
 }
 
 // ---------------------------------------------------------------------------
@@ -207,6 +219,9 @@ class _HomePageState extends State<HomePage>
   late final Animation<double> _yaziOpak;
   bool _butonlarGorunur = false;
 
+  // Başka sayfa açılınca tünel durur, geri dönünce devam eder
+  bool _tunelAktif = true;
+
   @override
   void initState() {
     super.initState();
@@ -219,11 +234,9 @@ class _HomePageState extends State<HomePage>
     );
     _yaziOpak = CurvedAnimation(parent: _yaziCtrl, curve: Curves.easeOut);
 
-    // Tünel yavaşlayınca yazı büyüyüp sabitlensin
     Future.delayed(const Duration(milliseconds: 2800), () {
       if (mounted) _yaziCtrl.forward();
     });
-    // Yazı oturunca butonlar gelsin
     Future.delayed(const Duration(milliseconds: 4200), () {
       if (mounted) setState(() => _butonlarGorunur = true);
     });
@@ -233,6 +246,17 @@ class _HomePageState extends State<HomePage>
   void dispose() {
     _yaziCtrl.dispose();
     super.dispose();
+  }
+
+  // Yeni sayfa açarken tüneli durdur, dönünce tekrar başlat
+  void _sayfayaGit(Widget sayfa) {
+    setState(() => _tunelAktif = false);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => sayfa),
+    ).then((_) {
+      if (mounted) setState(() => _tunelAktif = true);
+    });
   }
 
   Future<void> _resimSec(BuildContext context) async {
@@ -260,12 +284,7 @@ class _HomePageState extends State<HomePage>
       return;
     }
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => CameraOverlayPage(referansResim: File(secilen.path)),
-      ),
-    );
+    _sayfayaGit(CameraOverlayPage(referansResim: File(secilen.path)));
   }
 
   @override
@@ -274,8 +293,11 @@ class _HomePageState extends State<HomePage>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Süresiz neon tünel (arka plan)
-          const NeonTunel(),
+          // Süresiz neon tünel (arka plan). Başka sayfadayken durur.
+          TickerMode(
+            enabled: _tunelAktif,
+            child: const NeonTunel(),
+          ),
 
           // Alt kısmı okunur yapan karartma
           const Positioned.fill(
@@ -294,21 +316,23 @@ class _HomePageState extends State<HomePage>
 
           // Ortadaki "Pose!" yazısı: büyüyerek sabitlenir
           Center(
-            child: FadeTransition(
-              opacity: _yaziOpak,
-              child: ScaleTransition(
-                scale: _yaziOlcek,
-                child: const Text(
-                  'Pose!',
-                  style: TextStyle(
-                    fontSize: 88,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: -2,
-                    color: Colors.white,
-                    shadows: [
-                      Shadow(blurRadius: 24, color: _neonCyan),
-                      Shadow(blurRadius: 48, color: _neonPembe),
-                    ],
+            child: RepaintBoundary(
+              child: FadeTransition(
+                opacity: _yaziOpak,
+                child: ScaleTransition(
+                  scale: _yaziOlcek,
+                  child: const Text(
+                    'Pose!',
+                    style: TextStyle(
+                      fontSize: 88,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -2,
+                      color: Colors.white,
+                      shadows: [
+                        Shadow(blurRadius: 24, color: _neonCyan),
+                        Shadow(blurRadius: 48, color: _neonPembe),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -384,12 +408,7 @@ class _HomePageState extends State<HomePage>
                       ),
                       const SizedBox(height: 12),
                       TextButton.icon(
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const GalleryPage(),
-                          ),
-                        ),
+                        onPressed: () => _sayfayaGit(const GalleryPage()),
                         icon: const Icon(Icons.photo_library_outlined,
                             color: Colors.white60),
                         label: Text(
@@ -1048,7 +1067,6 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
         ),
       );
     }
-    // Kamera açılırken tema sürsün: sadece küçük bir gösterge
     return const Center(
       child: SizedBox(
         width: 36,
@@ -1226,18 +1244,12 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     final hazir = _controller != null && _controller!.value.isInitialized;
     final digerKamera = _digerKamera();
 
-    // Tünel arka planı: kamera hazır değilken ve oran modunda (siyah boşluk
-    // görünürken) tema sürsün. Tam ekranda kamera önizlemesi zaten kaplıyor,
-    // o yüzden orada tünel çizdirmiyoruz (performans).
-    final temaArkaPlani = !hazir || _oranModu != _OranModu.tam;
-
+    // Kamera sayfasında tünel yok: kamera açılırken sadece küçük gösterge var.
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (temaArkaPlani) const NeonTunel(),
-
           // Kamera: oran modu burada uygulanır
           Center(child: _oranliGoster(_kameraKatmani())),
 
