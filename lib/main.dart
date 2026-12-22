@@ -18,6 +18,10 @@ List<CameraDescription> cameras = [];
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   cameras = await availableCameras();
+  ui.PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('Yakalanmayan hata: $error\n$stack');
+    return true;
+  };
   runApp(const PoseApp());
 }
 
@@ -478,6 +482,7 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   bool _kaydediliyor = false;
   bool _flasYanibi = false;
   bool _kameraGecisiVar = false;
+  Future<void>? _kapatma;
   String? _hata;
 
   bool _overlayAynalandi = false;
@@ -532,6 +537,21 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     return null;
   }
 
+  // Kamerayı güvenle kapatır: önce canlı kare akışını durdurur, sonra
+  // dispose eder. Her adıma zaman aşımı konur; böylece takılan bir akış
+  // veya dispose çağrısı tüm arayüzü kilitlemez.
+  Future<void> _guvenliKapat(CameraController? c) async {
+    if (c == null) return;
+    try {
+      if (c.value.isInitialized && c.value.isStreamingImages) {
+        await c.stopImageStream().timeout(const Duration(seconds: 2));
+      }
+    } catch (_) {}
+    try {
+      await c.dispose().timeout(const Duration(seconds: 3));
+    } catch (_) {}
+  }
+
   Future<void> _kameraBaslat(CameraDescription? kamera) async {
     if (kamera == null) {
       if (mounted) {
@@ -545,76 +565,93 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     if (_kameraGecisiVar) return;
     _kameraGecisiVar = true;
 
-    _sonKare = null;
-    _akisBasladi = false;
-
-    final eski = _controller;
-    if (mounted) {
-      setState(() {
-        _controller = null;
-        _hata = null;
-        _kamera = kamera;
-      });
-    }
-
     try {
-      await eski?.dispose();
-    } catch (_) {}
-    await Future.delayed(const Duration(milliseconds: 400));
-
-    final presetler = kamera.lensDirection == CameraLensDirection.front
-        ? [ResolutionPreset.medium, ResolutionPreset.low]
-        : [ResolutionPreset.high, ResolutionPreset.medium];
-
-    for (final preset in presetler) {
-      final yeni = CameraController(
-        kamera,
-        preset,
-        enableAudio: false,
-        // Görüntü akışını ML Kit'in Android'de desteklediği NV21 biçiminde al
-        imageFormatGroup: Platform.isAndroid
-            ? ImageFormatGroup.nv21
-            : ImageFormatGroup.bgra8888,
-      );
-      try {
-        await yeni.initialize();
-
+      // Önceki kapatma işleminin bitmesini bekle (sınırlı süre)
+      final oncekiKapatma = _kapatma;
+      if (oncekiKapatma != null) {
         try {
-          _maksZoom = await yeni.getMaxZoomLevel();
-        } catch (_) {
-          _maksZoom = 1.0;
-        }
-        if (_maksZoom.isNaN || _maksZoom < 1.0) _maksZoom = 1.0;
-        _zoom = 1.0;
-
-        try {
-          await yeni.setFlashMode(_flas);
+          await oncekiKapatma.timeout(const Duration(seconds: 4));
         } catch (_) {}
-
-        if (!mounted) {
-          await yeni.dispose();
-          _kameraGecisiVar = false;
-          return;
-        }
-        setState(() => _controller = yeni);
-        await _akisiBaslat(yeni);
-        _kameraGecisiVar = false;
-        return;
-      } catch (e, s) {
-        debugPrint('KAMERA HATA ($preset): $e\n$s');
-        try {
-          await yeni.dispose();
-        } catch (_) {}
-        await Future.delayed(const Duration(milliseconds: 300));
+        _kapatma = null;
       }
-    }
 
-    _kameraGecisiVar = false;
-    if (mounted) {
-      setState(() => _hata = metin(
-            'Kamera açılamadı. Tekrar dene.',
-            'Could not open camera. Try again.',
-          ));
+      // Aktif çekim/poz işleminin bitmesini bekle (sonsuz bekleme yok)
+      for (var i = 0;
+          i < 50 && mounted && (_kaydediliyor || _pozIsleniyor);
+          i++) {
+        await Future.delayed(const Duration(milliseconds: 100));
+      }
+
+      _sonKare = null;
+      _akisBasladi = false;
+
+      final eski = _controller;
+      if (mounted) {
+        setState(() {
+          _controller = null;
+          _hata = null;
+          _kamera = kamera;
+        });
+      }
+
+      await _guvenliKapat(eski);
+      await Future.delayed(const Duration(milliseconds: 400));
+
+      final presetler = kamera.lensDirection == CameraLensDirection.front
+          ? [ResolutionPreset.medium, ResolutionPreset.low]
+          : [ResolutionPreset.high, ResolutionPreset.medium];
+
+      for (final preset in presetler) {
+        if (!mounted) return;
+        final yeni = CameraController(
+          kamera,
+          preset,
+          enableAudio: false,
+          // Görüntü akışını ML Kit'in Android'de desteklediği NV21 biçiminde al
+          imageFormatGroup: Platform.isAndroid
+              ? ImageFormatGroup.nv21
+              : ImageFormatGroup.bgra8888,
+        );
+        try {
+          await yeni.initialize().timeout(const Duration(seconds: 8));
+
+          try {
+            _maksZoom = await yeni
+                .getMaxZoomLevel()
+                .timeout(const Duration(seconds: 2));
+          } catch (_) {
+            _maksZoom = 1.0;
+          }
+          if (_maksZoom.isNaN || _maksZoom < 1.0) _maksZoom = 1.0;
+          _zoom = 1.0;
+
+          try {
+            await yeni.setFlashMode(_flas).timeout(const Duration(seconds: 2));
+          } catch (_) {}
+
+          if (!mounted) {
+            await _guvenliKapat(yeni);
+            return;
+          }
+          setState(() => _controller = yeni);
+          await _akisiBaslat(yeni);
+          return;
+        } catch (e, s) {
+          debugPrint('KAMERA HATA ($preset): $e\n$s');
+          await _guvenliKapat(yeni);
+          await Future.delayed(const Duration(milliseconds: 300));
+        }
+      }
+
+      if (mounted) {
+        setState(() => _hata = metin(
+              'Kamera açılamadı. Tekrar dene.',
+              'Could not open camera. Try again.',
+            ));
+      }
+    } finally {
+      _kameraGecisiVar = false;
+      if (mounted) setState(() {});
     }
   }
 
@@ -686,7 +723,10 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   Future<void> _akisiBaslat(CameraController c) async {
     if (_akisBasladi || !c.value.isInitialized) return;
     try {
-      await c.startImageStream((kare) => _sonKare = kare);
+      await c.startImageStream((kare) {
+        // Eski kameradan gecikmiş kareler yeni kadraja karışmasın
+        if (identical(_controller, c)) _sonKare = kare;
+      });
       _akisBasladi = true;
     } catch (e) {
       _akisBasladi = false;
@@ -699,7 +739,9 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     _akisBasladi = false;
     if (c == null || !c.value.isInitialized) return;
     try {
-      await c.stopImageStream();
+      if (c.value.isStreamingImages) {
+        await c.stopImageStream().timeout(const Duration(seconds: 2));
+      }
     } catch (_) {}
   }
 
@@ -712,9 +754,9 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     final h = frame.image.height.toDouble();
     frame.image.dispose();
 
-    final pozlar = await _pozDedektoru.processImage(
-      InputImage.fromFilePath(dosya.path),
-    );
+    final pozlar = await _pozDedektoru
+        .processImage(InputImage.fromFilePath(dosya.path))
+        .timeout(const Duration(seconds: 10));
     if (pozlar.isEmpty) return null;
     return _isaretlerdenOlc(pozlar.first, w, h);
   }
@@ -727,19 +769,21 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     if (kare.planes.isEmpty) return null;
     final duzlem = kare.planes.first;
 
-    final pozlar = await _pozDedektoru.processImage(
-      InputImage.fromBytes(
-        bytes: duzlem.bytes,
-        metadata: InputImageMetadata(
-          size: Size(kare.width.toDouble(), kare.height.toDouble()),
-          rotation: _cevirme(c),
-          format: Platform.isAndroid
-              ? InputImageFormat.nv21
-              : InputImageFormat.bgra8888,
-          bytesPerRow: duzlem.bytesPerRow,
-        ),
-      ),
-    );
+    final pozlar = await _pozDedektoru
+        .processImage(
+          InputImage.fromBytes(
+            bytes: duzlem.bytes,
+            metadata: InputImageMetadata(
+              size: Size(kare.width.toDouble(), kare.height.toDouble()),
+              rotation: _cevirme(c),
+              format: Platform.isAndroid
+                  ? InputImageFormat.nv21
+                  : InputImageFormat.bgra8888,
+              bytesPerRow: duzlem.bytesPerRow,
+            ),
+          ),
+        )
+        .timeout(const Duration(seconds: 10));
     if (pozlar.isEmpty) return null;
 
     // ML Kit koordinatları döndürme uygulanmış (dik) görüntü uzayında döner.
@@ -804,14 +848,18 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
 
   Future<void> _refPozHesapla() async {
     _refPoz = null;
-    final poz = await _pozOlc(_referans);
-    if (!mounted) return;
-    setState(() => _refPoz = poz);
-    if (poz == null) {
-      _bilgi(metin(
-        'Referans fotoğrafta poz bulunamadı.',
-        'No pose found in reference photo.',
-      ));
+    try {
+      final poz = await _pozOlc(_referans);
+      if (!mounted) return;
+      setState(() => _refPoz = poz);
+      if (poz == null) {
+        _bilgi(metin(
+          'Referans fotoğrafta poz bulunamadı.',
+          'No pose found in reference photo.',
+        ));
+      }
+    } catch (e) {
+      debugPrint('Referans poz hatası: $e');
     }
   }
 
@@ -1018,17 +1066,16 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
         'Fotoğraf galeriye kaydedildi ✓',
         'Photo saved to gallery ✓',
       ));
-
-      await _kameraBaslat(_kamera);
     } catch (e) {
       _bilgi(metin(
         'Fotoğraf kaydedilemedi: $e',
         'Could not save photo: $e',
       ));
     } finally {
-      // Kamera yeniden başlatılmadıysa canlı kare akışını geri aç
-      if (_controller == c) await _akisiBaslat(c);
+      // Kamera yeniden başlatılmaz (eski yaklaşım burada kilitleniyordu).
+      // Önce bayrağı kapat, sonra canlı kare akışını geri aç.
       if (mounted) setState(() => _kaydediliyor = false);
+      if (_controller == c) await _akisiBaslat(c);
     }
   }
 
@@ -1190,12 +1237,12 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final c = _controller;
     if (state == AppLifecycleState.paused) {
-      if (c != null && c.value.isInitialized) {
-        _sonKare = null;
-        _akisBasladi = false;
-        c.dispose();
-        if (mounted) setState(() => _controller = null);
-      }
+      if (_kaydediliyor || _pozIsleniyor) return;
+      _controller = null;
+      _akisBasladi = false;
+      _sonKare = null;
+      _kapatma = _guvenliKapat(c);
+      if (mounted) setState(() {});
     } else if (state == AppLifecycleState.resumed) {
       if (_controller == null && !_kameraGecisiVar) {
         _kameraBaslat(_kamera);
@@ -1209,7 +1256,10 @@ class _CameraOverlayPageState extends State<CameraOverlayPage>
     _oturtCtrl.dispose();
     _pozDedektoru.close();
     _sonKare = null;
-    _controller?.dispose();
+    _akisBasladi = false;
+    final c = _controller;
+    _controller = null;
+    _kapatma = _guvenliKapat(c);
     super.dispose();
   }
 

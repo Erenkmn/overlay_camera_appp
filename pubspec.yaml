@@ -18,6 +18,7 @@ dependencies:
   photo_manager: ^3.2.1
   share_plus: ^10.1.4
   google_mlkit_pose_detection: ^0.13.0
+  flutter_launcher_icons: ^0.14.1
 
 dev_dependencies:
   flutter_test:
@@ -26,3 +27,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#0B0B0F"
+  adaptive_icon_foreground: "assets/icon/icon.png"
