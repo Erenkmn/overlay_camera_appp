@@ -41,7 +41,9 @@
 
 ## 📱 Screenshots
 
-*Add your app screenshots or a short demo GIF here to showcase how the overlay works!*
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/27caf267-a829-4937-b51c-428d91864e11" />
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/b4b9e4f7-2655-45fd-b7f0-b0f5b08f764a" />
+
 
 ---
 
