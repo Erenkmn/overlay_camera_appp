@@ -12,25 +12,25 @@
 - **Gallery Reference:** Select any photo from your device as a live shooting guide.
 - **Opacity Slider:** Tune the transparency of the reference to see both your subject and the guide clearly.
 - **Pinch & Drag:** Resize the reference with a pinch gesture and move it freely around the frame.
-- **Fit to Camera:** Snap the reference back to the camera frame with a smooth animation.
+- **Fit to Camera:** Snap the reference back to the camera frame with a smooth animation (also available from the menu).
 - **Mirror Mode:** Flip the reference horizontally.
 - **Change Reference Anytime:** Pick a new photo or reuse your last shot as the new reference.
 
 ### 🤖 AI Pose Alignment (BETA)
-- **Double-Tap Alignment:** Double-tap the screen and on-device ML Kit pose detection instantly analyzes the live camera frame and your reference photo. The reference overlay is automatically scaled and positioned so the body pose in the reference matches yours — no photo is taken, the camera never restarts, and your zoom is preserved.
+- **Double-Tap Alignment:** Double-tap the screen and on-device ML Kit pose detection analyzes the live camera frame and your reference photo. The reference overlay is scaled and positioned so the body pose in the reference matches yours.
 - Works fully **on-device** using Google's ML Kit pose detection.
 
 ### Camera
 - **Front / Rear Switching**
-- **Flash Modes:** Off / Auto / Always
-- **Zoom:** Pinch and slider zoom with device maximum zoom support
-- **Timer:** 3 / 5 / 10 second countdown with cancel
-- **Aspect Modes:** Full screen / 4:3 / Square
-- **Grid Lines:** Optional composition guides
+- **Flash Modes:** Off / Auto / Always (rear camera)
+- **Zoom Slider:** Camera zoom up to the device's maximum
+- **Timer:** 3 / 5 / 10 second countdown, tap again to cancel
+- **Aspect Modes:** Full screen / 3:4 / Square
+- **Grid Lines:** Optional rule-of-thirds guides
 
 ### Gallery & Sharing
 - **Auto-Save:** Captured photos are saved directly to your gallery in a dedicated *Pose!* album.
-- **In-App Gallery:** Browse your shots without leaving the app.
+- **In-App Gallery:** Browse your shots without leaving the app, open any photo full screen and zoom in.
 - **Share:** Send your photos to any app via the system share sheet.
 
 ### Experience
@@ -41,9 +41,19 @@
 
 ## 📱 Screenshots
 
-<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/27caf267-a829-4937-b51c-428d91864e11" />
-<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/b4b9e4f7-2655-45fd-b7f0-b0f5b08f764a" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/27caf267-a829-4937-b51c-428d91864e11" width="300" alt="Screenshot 1" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/b4b9e4f7-2655-45fd-b7f0-b0f5b08f764a" width="300" alt="Screenshot 2" />
+</p>
 
+---
+
+## 📥 Download
+
+Grab the latest APK from the [Releases](https://github.com/Erenkmn/overlay_camera_appp/releases/latest) page and install it on your Android device.
+
+> Android will ask you to allow installation from unknown sources. Accept it, and grant camera and gallery permissions when the app asks.
 
 ---
 
@@ -80,7 +90,7 @@
 - **Framework:** [Flutter](https://flutter.dev/) & Dart
 - **Target Platform:** Android
 - **Key Packages:**
-  - [`camera`](https://pub.dev/packages/camera) — live preview, capture and image streaming
+  - [`camera`](https://pub.dev/packages/camera) — live preview and capture
   - [`google_mlkit_pose_detection`](https://pub.dev/packages/google_mlkit_pose_detection) — on-device pose alignment
   - [`photo_manager`](https://pub.dev/packages/photo_manager) — in-app gallery
   - [`share_plus`](https://pub.dev/packages/share_plus) — system share sheet
